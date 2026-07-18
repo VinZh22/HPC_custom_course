@@ -58,6 +58,11 @@ def test_mfu():
     # against a 4.992 MFLOP/s "peak", utilization is exactly 1.
     assert cf.mfu(1000, TINY, 4_992_000) == pytest.approx(1.0)
     assert cf.mfu(500, TINY, 4_992_000) == pytest.approx(0.5)
+    # batch=3: total FLOPs triple AND tokens triple — FLOPs/token is unchanged,
+    # so mfu must be too. Dividing by seq_len instead of batch*seq_len fails here.
+    tiny_b3 = cf.GPTConfig(n_layers=1, d_model=8, n_heads=2, d_ff=16,
+                           seq_len=4, batch=3, vocab=32)
+    assert cf.mfu(1000, tiny_b3, 4_992_000) == pytest.approx(1.0)
 
 
 def test_against_profiler():

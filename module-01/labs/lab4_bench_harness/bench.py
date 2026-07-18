@@ -12,7 +12,8 @@ PASS requires ALL of (each line printed by YOUR check()):
   - roofline math agrees with lab 2's placements (ai = n/16)
   - plot_roofline() regenerates a roofline PNG from lab-1's measurements.json
 
-Needs labs 1 and 2 finished. Runtime ~1 minute.
+Needs Lab 1 finished (its binary + measurements.json); the roofs below are
+reused reference values, so Lab 2 is not re-measured here. Runtime ~1 minute.
 """
 import json
 import subprocess
@@ -96,6 +97,10 @@ def main():
         return cb.finish(oks)
     except NotImplementedError as e:  # noqa: BLE001
         print(f"common.bench is not finished: NotImplementedError {e}")
+        print("FAIL")
+        return 1
+    except RuntimeError as e:  # run_binary's specified failure (nonzero exit)
+        print(f"a driven binary failed — is Lab 1 fully done?\n{e}")
         print("FAIL")
         return 1
 

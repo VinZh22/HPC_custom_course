@@ -14,7 +14,7 @@ Implement the TODO functions. The convention (used by every paper, every
     (dX = dY·Wᵀ and dW = Xᵀ·dY), so backward ≈ 2x forward.
 
 All counts are for ONE forward pass over a whole [batch x seq_len] input of
-the model in model.py (untied lm_head, learned positional embeddings).
+the model in gpt.py (untied lm_head, learned positional embeddings).
 bench.py checks your numbers against the PyTorch profiler's — measured, as
 always.
 """

@@ -121,7 +121,7 @@ and NCCL should never fall back to PCIe for GPU↔GPU traffic.
 |---|---|---|
 | 1 | DRAM bandwidth per socket (STREAM Triad) | 72647 MB/s |
 | 2 | GPU HBM bandwidth | 4.8 TB/s |
-| 3 | GPU bf16 dense TFLOP/s | 1980 |
+| 3 | GPU bf16 dense TFLOP/s | 989 (§2; 1979 is the 2:4-sparsity headline) |
 | 4 | GPU↔GPU link bandwidth (NVLink or PCIe) | 900 GB |
 | 5 | Inter-node bandwidth per node | n/a |
 | 6 | GPUs per node / VRAM per GPU | 8 / 143 GB |

@@ -63,9 +63,9 @@ void matmul_naive(const double *A, const double *B, double *C,
 }
 
 /* TODO 2 — reordered: the SAME three loops, in a different order — nothing
- * else changes. Pick the permutation that makes the innermost loop walk
- * every array it touches contiguously (README §1.3), then check your choice
- * against the measurement: bench.py requires a real speedup over naive. */
+ * else changes. Work out what each permutation does to the arrays' access
+ * strides (README §1.3 — that reasoning is the exercise), then check your
+ * choice against the measurement: bench.py requires a real speedup. */
 void matmul_reordered(const double *A, const double *B, double *C,
                       size_t n, size_t bs) {
     (void)A; (void)B; (void)C; (void)n; (void)bs;

@@ -84,8 +84,9 @@ def main():
           f"measured_fwd_bwd={measured_total:.6g} ratio_fwd_bwd={r_total:.4f}")
     print(f"sixnd={sixnd:.6g} sixnd_vs_exact={r_6nd:.4f}")
 
-    # An H200 datasheet number you know by heart (cluster report §8): what MFU
-    # would 100k tokens/s of THIS model's training be on one H200 (bf16 dense)?
+    # An H200 datasheet number from the cluster report (§2: 989 TFLOP/s bf16
+    # DENSE — not the 2x "with sparsity" headline): what MFU would 100k
+    # tokens/s of THIS model's training be on one H200?
     print(f"mfu_100k_tok_s_h200={cf.mfu(100_000, cfg, 989e12):.6f}")
 
     if not FWD_WINDOW[0] <= r_fwd <= FWD_WINDOW[1]:

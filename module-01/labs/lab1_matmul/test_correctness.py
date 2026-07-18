@@ -110,3 +110,11 @@ def test_output_format():
             f"{name}: implausible best/median"
         assert float(gflops) > 0, \
             f"{name}: gflops=0 — implement TODO 4 (matmul_flops)"
+        # gflops is printed as flops/best/1e9, so this pins the FLOP count
+        # itself: the classic n^3-instead-of-2n^3 slip fails here, not as a
+        # mysterious bench shortfall.
+        implied_flops = float(gflops) * float(best) * 1e9
+        assert implied_flops == pytest.approx(2 * 64**3, rel=0.05), \
+            (f"{name}: the printed GFLOP/s implies {implied_flops:.3g} FLOPs "
+             f"for n=64, expected 2*64^3 = {2 * 64**3} — check TODO 4 "
+             "(a multiply-add is 2 FLOPs)")

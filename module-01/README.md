@@ -19,10 +19,10 @@ Module 2 then takes today's tiled matmul and parallelizes it across cores; nothi
 
 | Deviation | Reason |
 |---|---|
-| Labs 1–3 have self-contained bench scripts | `common/bench` is built in Lab 4 *of this module*; the chicken-and-egg resolves there — Lab 4's gate re-drives labs 1–2 through your harness |
-| Labs 2–3 gates check consistency/agreement, not speed | They are measurement-and-model labs: the "performance target" is that your model predicts the measurement (dot within its roofline window, FLOP count within profiler tolerance) |
+| Labs 1–3 have self-contained bench scripts | `common/bench` is built in Lab 4 *of this module*; the chicken-and-egg resolves there — Lab 4's gate re-drives Lab 1's binary and Lab 2's roofline math through your harness |
+| Labs 2–4 gates check consistency/agreement, not speed | They are measurement-and-model labs: the "target" is that your model predicts the measurement (dot within its roofline window, FLOP count within profiler tolerance, harness reproducing Lab 1's numbers within 1%) |
+| Lab 4's code lives in `common/bench/`, not in its lab dir | That *is* the deliverable — a shared package; the lab dir keeps its tests, gate, and results.md |
 | A `diagnose/` exercise appears (format says Module 2+) | Same call as Module 0: the memory-hierarchy story only lands when you convict a realistic program with cache evidence; cachegrind is §1.6 content |
-| Lab 3 is Python-only | FLOP accounting is arithmetic plus profiler literacy; C adds nothing to it |
 
 ## Mental models
 
@@ -92,8 +92,8 @@ Your machine (from `lscpu` — per-core L1/L2, shared L3):
 - **Miss-level parallelism (mental model 5).** Latency ~100 ns and line 64 B mean one
   in-flight miss = 0.64 GB/s. A core with ~15–20 miss buffers tops out around 10–15 GB/s
   regardless of what the DIMMs could deliver. Filling the socket takes many cores — Module 2.
-- **The TLB, in one paragraph.** Address translation is cached too (~1500 entries for 4 KB
-  pages here). A 4 KB-strided walk touches a new page *every access* — on a big array that's
+- **The TLB, in one paragraph.** Address translation is cached too (~2000 entries for 4 KB
+  pages on this core's L2 STLB). A 4 KB-strided walk touches a new page *every access* — on a big array that's
   a TLB miss (a page-table walk: extra memory accesses!) on top of the cache miss. Large
   strides don't just waste lines; they defeat translation. You will meet this in `diagnose/`.
 - **NUMA (preview).** Two-socket machines have near and far DRAM (~1.5–2× latency). Your VM
@@ -119,14 +119,20 @@ stride-1 inner loops amortize whole lines, *and* gcc's auto-vectorizer only turn
 contiguous inner loops into SIMD (`-fopt-info-vec` shows its decisions — the reorder is
 also a vectorization unlock).
 
-**Why blocking, when reordering already streams nicely?** Streaming has no *reuse*: at
-n=2048 each row of B is long evicted before it's needed again — every element of B is
-re-fetched from memory n times over the whole computation. Restructure into `bs × bs` tiles
-and one tile of B (`8·bs²` bytes) is reused `bs` times while it sits in cache. Pick `bs` so
-the working set (~3 tiles) fits the right level: `3·8·bs²` ≤ 2 MB L2 → bs ≤ ~280; L1 wants
-bs ≤ ~40. There's a broad plateau — measure a few values (that's what `DEFAULT_BS` is for).
-At n=1024 the 260 MB L3 masks much of this (all three matrices fit!); at n=2048 plain
-streaming degrades and blocking holds — which is exactly what bench.py checks.
+**Why blocking, when reordering already streams nicely?** Streaming has no *reuse* in the
+near caches: in a streaming order, by the time a row panel of B is needed again (the next
+`i` iteration) it has long left L1/L2 — every element of B gets re-fetched n times over the
+run. On this machine that re-supply comes from the shared L3 (at n=1024 *and* n=2048 all
+three matrices fit its 260 MB — DRAM isn't even the bottleneck; L3 latency and bandwidth
+are). Restructure into `bs × bs` tiles and one tile of B (`8·bs²` bytes) is reused `bs`
+times while sitting in a *near* cache. Size the working set (~3 tiles) against L2:
+`3·8·bs²` ≤ 2 MB → bs ≤ ~280. Measured here, the curve climbs from bs=16 (≈7 GFLOP/s)
+through bs=96 (≈11.5) and flattens over ~64–128 — measure, don't guess (that's what
+`DEFAULT_BS` is for). L1-sized tiles (bs ≤ ~40) look attractive on paper but leave
+throughput on the table unless you add register-level blocking — out of scope today
+(Goto & van de Geijn, in the reading, is that story). The reference gains a steady ~1.4×
+over plain reordering at both sizes; bench.py checks the win at n=2048 across
+bs ∈ {64, 96, 128}.
 
 Reality check for later: your best blocked kernel today lands around 10% of the core's
 peak. OpenBLAS gets ~90% with register-tiling, packing, and prefetch — Module 2 Lab 3
@@ -152,7 +158,8 @@ GFLOP/s(AI) = min( peak_GFLOP/s , AI × BW_GB/s )
   bytes (fusion, blocking) or more bandwidth (more cores, HBM…). **Right**: compute-bound —
   requires more FLOPs/s (SIMD, more cores, tensor cores).
 - Worked examples (fp64): dot product = 2n FLOPs / 16n bytes = **0.125** at any n. Matmul
-  at *minimum compulsory traffic* (each matrix moved once) = 2n³ / 32n² = **n/16** — at
+  at *minimum compulsory traffic* (A and B read once, C read and written — 4·n² doubles
+  total) = 2n³ / 32n² = **n/16** — at
   n=1024 that's 64, far right of any CPU ridge. SAXPY 0.083, stencil ~0.2–0.5, transformer
   decode step ~1 (Module 6). Low-AI kernels are *permanently* memory-bound: no cleverness
   changes their algorithm's byte budget.
@@ -209,14 +216,15 @@ valgrind --tool=cachegrind --cache-sim=yes --cachegrind-out-file=cg.out ./prog a
 cg_annotate cg.out             # per-function, then per-line miss counts
 ```
 
-(`--cache-sim=yes` is required: since valgrind 3.21 cachegrind only counts
+(`--cache-sim=yes` is required: since valgrind 3.22 cachegrind only counts
 instructions by default — without it you get no miss data at all.)
 
 Read: `D1mr/D1mw` (L1 data read/write misses), `DLmr/DLmw` (last-level = "went to DRAM").
-A healthy streaming loop misses on ~1 access in 8 (one per line of doubles); a line showing
-`D1mr ≈ Dr` (every read a miss) is a stride bug in flagrante. Simulated caches differ from
-your real ones (no prefetcher, idealized replacement) — trust it for *which line is
-pathological*, not for exact percentages. That's all `diagnose/zscore_slow` needs.
+A healthy streaming loop misses on ~1 access in 8 (one per line of doubles); a hot line
+missing on nearly every access has a memory-access pathology worth explaining. Simulated
+caches differ from your real ones (no prefetcher, idealized replacement) — trust it for
+*which line is pathological*, not for exact percentages. Per-line miss counts are exactly
+the kind of evidence a diagnose `findings.md` asks for.
 
 ## Vocabulary
 
@@ -282,7 +290,8 @@ You should be able to use these in a professional conversation after this module
 ### Lab 1 — The matmul ladder (`labs/lab1_matmul/`) — 3–4 h — Tier 1
 
 - **Goal:** feel the memory hierarchy move a number you care about: same FLOPs, same
-  result, ~13× throughput spread — from loop order and tiling alone.
+  result, a 13–23× throughput spread (the exact figure moves with machine contention) —
+  from loop order and tiling alone.
 - **Spec** — implement four TODOs in `matmul.c` (harness, fill, main provided; all
   matrices n×n row-major fp64, C zeroed by the harness before each call):
 
@@ -297,8 +306,9 @@ You should be able to use these in a professional conversation after this module
   at n=64/100, blocked at bs ∈ {1, 32, 64, 256} (tile-edge handling), valgrind gate,
   output-format contract.
 - **Bench target** (`bench.py`, calibrated on this machine): at n=1024 —
-  reordered ≥ 4× naive, blocked ≥ 6× naive and ≥ 6 GFLOP/s; at n=2048 —
-  blocked ≥ 1.2× reordered and ≥ 8 GFLOP/s; everything ≤ 60 GFLOP/s (honesty rail).
+  reordered ≥ 4× naive, blocked ≥ 6× naive and ≥ 6 GFLOP/s; at n=2048 — blocked at the
+  best of bs ∈ {64, 96, 128} (the gate tests your *tiling*, not your tuning) ≥ 1.2×
+  reordered and ≥ 8 GFLOP/s; everything ≤ 60 GFLOP/s (honesty rail).
   Writes `measurements.json` for Lab 2.
 - **Done when:** tests green + bench PASS + `results.md` filled.
 
@@ -316,9 +326,10 @@ You should be able to use these in a professional conversation after this module
   run DRAM-resident (n = 3·10⁷ — why not 2·10⁵? see MCQ 4).
 - **Correctness:** `pytest module-01/labs/lab2_roofline` — known-answer tests on all five
   math TODOs + plot smoke test.
-- **Gate** (`bench.py`): peak ≥ 60 GFLOP/s and ≥ 2× scalar; 1-thread BW in [4, 60] GB/s;
-  `ridge_ai` consistent; **dot measured/predicted ∈ [0.5, 2.0]**; matmul points at AI 64
-  under 1.05× the roof; `roofline.png` exists. Consistency, not speed (stated deviation).
+- **Gate** (`bench.py`): peak in [60, 200] GFLOP/s and ≥ 2× scalar; 1-thread BW in
+  [4, 60] GB/s; `ridge_ai` consistent; **dot measured/predicted ∈ [0.4, 2.5]**; matmul
+  points at AI 64 under 1.05× the roof; `roofline.png` exists. Consistency, not speed
+  (stated deviation).
 - **Done when:** tests green + bench PASS + `results.md` filled (plot committed).
 
 ### Lab 3 — Count a transformer (`labs/lab3_transformer_flops/`) — 2–3 h — Tier 1
@@ -346,16 +357,17 @@ You should be able to use these in a professional conversation after this module
   `arithmetic_intensity`, `attainable_gflops`, `ridge_ai`, `plot_roofline`, `check`,
   `finish`. No starter bodies (Tier 2): the tests pin every behavior.
 - **Correctness:** `pytest module-01/labs/lab4_bench_harness` — the API contract.
-- **Gate** (`bench.py`, provided): re-drives the Lab 1 binary and the roofline plot
-  through *your* harness and checks it reproduces their numbers (gflops agreement ≤ 1%,
-  regenerated plot). Uses your own `check`/`finish` for its output.
+- **Gate** (`bench.py`, provided): re-drives the Lab 1 binary and Lab 2's roofline math
+  through *your* harness and checks it reproduces Lab 1's numbers (gflops agreement ≤ 1%,
+  plot regenerated from `measurements.json`; the roofs are reused reference values, not
+  re-measured — gates stay fast). Uses your own `check`/`finish` for its output.
 - **Done when:** tests green + bench PASS + `results.md` filled. From Module 2 on,
   `common/bench` is load-bearing; treat its tests as a public API you've committed to.
 
 ### Diagnose — `diagnose/zscore_slow/` — 1–1.5 h
 
 - **Start with** [`symptom.md`](diagnose/zscore_slow/symptom.md): correct program, 100%
-  CPU, ~5× below what one core should stream. Reproduce, convict with cachegrind (§1.6),
+  CPU, ~5–7× below what one core should stream. Reproduce, convict with cachegrind (§1.6),
   fill `findings.md` **before** fixing (TUTOR.md rule 4), fix, keep tests green, bench PASS.
 
 ## Self-check — MCQs
@@ -364,23 +376,23 @@ Answer all ten, then check the key at the bottom of this file. (TUTOR.md: the ke
 discussed before you've answered.)
 
 **Q1.** `double a[N]` and you read `a[0]`. What arrives in L1?
-a) `a[0]` only b) `a[0]`–`a[7]` (one 64-byte line) c) the 4 KB page d) depends on `-O` level
+a) the 4 KB page b) `a[0]` only c) `a[0]`–`a[7]` (one 64-byte line) d) depends on `-O` level
 
 **Q2.** In naive `ijk` matmul, the inner `k` loop reads `B[k*n+j]`. The performance
 problem is:
-a) too many FLOPs b) one cache line fetched per element used, plus a new page each step at
-large n c) the compiler cannot inline the loop d) false sharing between A and B
+a) one cache line fetched per element used, plus a new page each step at large n b) too many
+FLOPs c) the compiler cannot inline the loop d) false sharing between A and B
 
-**Q3.** Blocking barely beats plain reordered streaming at n=1024 here, but clearly wins
-at n=2048. The best explanation:
-a) 2048 is a power of two b) at n=1024 all three matrices (24 MB) fit in the 260 MB L3, so
-even "no reuse" streaming hits L3, not DRAM c) the TLB is bigger at n=1024 d) gcc unrolls
-better at 1024
+**Q3.** Your blocked kernel uses bs=96 tiles, so its working set is ~3·8·96² ≈ 220 KB.
+Which cache level is that sized for, and what does it buy?
+a) L1 — 220 KB fits in the 48 KB L1d b) L3 — tiling exists to avoid DRAM c) registers —
+gcc keeps whole tiles in zmm d) L2 — each tile element gets reused ~96 times from a near
+cache instead of being re-fetched from the shared L3 every time
 
 **Q4.** Lab 2 runs the dot product at n = 3·10⁷ instead of module-00's 2·10⁵ because:
-a) bigger n gives more FLOPs and thus more GFLOP/s b) at 2·10⁵ the vectors (3.2 MB) live in
-cache, so the measurement wouldn't be a *DRAM* roofline point c) the timer is too coarse for
-2·10⁵ d) NumPy needs large arrays
+a) bigger n gives more FLOPs and thus more GFLOP/s b) the timer is too coarse for 2·10⁵
+c) at 2·10⁵ the vectors (3.2 MB) live in cache, so the measurement wouldn't be a *DRAM*
+roofline point d) NumPy needs large arrays
 
 **Q5.** Dot product AI is 0.125 FLOP/byte; this machine's single-core ridge is ~9. Which
 statement is right?
@@ -388,25 +400,25 @@ a) with AVX-512 the dot product could reach peak b) it's memory-bound at any vec
 that misses cache, and only more *bandwidth* (not more FLOP/s) raises its ceiling c) it's
 compute-bound for small n d) fusing it with another kernel raises its GFLOP/s ceiling
 
-**Q6.** Naive matmul has minimum-traffic AI 64 (compute-bound on paper) yet measures ~1
-GFLOP/s, below even the scalar roof. The roofline-consistent explanation:
+**Q6.** Naive matmul has minimum-traffic AI 64 (compute-bound on paper) yet measures well
+under 1 GFLOP/s here, below even the scalar roof. The roofline-consistent explanation:
 a) the model doesn't apply to matmul b) its *actual* traffic is far above compulsory (strided
 B: ~8× line waste, no reuse), so its effective AI is tiny and it's memory-bound in practice
 c) the FLOP count is wrong d) the compiler removed work
 
 **Q7.** One thread of STREAM gets ~13 GB/s; 96 threads get ~72 GB/s. Why can't one core do it?
-a) the OS throttles single threads b) a core sustains only ~10–20 outstanding misses;
-bandwidth ≈ MLP × 64 B ÷ latency caps it far below the socket's DIMMs c) one core lacks the
-vector width d) the other cores' caches are unavailable
+a) the OS throttles single threads b) one core lacks the vector width c) the other cores'
+caches are unavailable d) a core sustains only ~10–20 outstanding misses; bandwidth ≈
+MLP × 64 B ÷ latency caps it far below the socket's DIMMs
 
 **Q8.** `peakflops` measures 121 GFLOP/s but clock × 8 × 2 × 2 with the 2.1 GHz base gives 67.
-a) the tool double-counts FMA b) the core turboes to ~3.8 GHz under this load — the paper
-formula used the wrong clock c) AVX-512 does 16 doubles per instruction d) L1 bandwidth adds
-FLOPs
+a) the core turboes to ~3.8 GHz under this load — the paper formula used the wrong clock
+b) the tool double-counts FMA c) AVX-512 does 16 doubles per instruction d) L1 bandwidth
+adds FLOPs
 
 **Q9.** Backward pass ≈ 2× forward FLOPs because:
-a) gradients are fp32 b) each forward matmul Y=XW needs two backward matmuls (dX = dY·Wᵀ,
-dW = Xᵀ·dY) c) the optimizer step is included d) activations are recomputed
+a) gradients are fp32 b) the optimizer step is included c) activations are recomputed
+d) each forward matmul Y=XW needs two backward matmuls (dX = dY·Wᵀ, dW = Xᵀ·dY)
 
 **Q10.** A training job shows `nvidia-smi` GPU-util 100% but MFU 0.08. What does that mean?
 a) impossible — 100% util implies high MFU b) kernels are resident all the time but deliver
@@ -433,20 +445,20 @@ start [Module 2](../COURSE_PLAN.md#module-2--cpu-parallelism-threads-simd-openmp
 <details>
 <summary>Open after answering all ten.</summary>
 
-1. **b** — transfers happen in 64-byte lines; 8 fp64 values. (Prefetchers may pull more,
+1. **c** — transfers happen in 64-byte lines; 8 fp64 values. (Prefetchers may pull more,
    but the guarantee is the line.)
-2. **b** — stride-n access: 1/8th of each line used, and at large n a TLB page per step.
-3. **b** — the L3 is big enough that n=1024 streaming never really pays DRAM prices; at
-   n=2048 reuse must come from your tiles.
-4. **b** — a roofline point is defined by where the bytes come from; cache-resident dot is
+2. **a** — stride-n access: 1/8th of each line used, and at large n a TLB page per step.
+3. **d** — ~220 KB targets the 2 MB L2 (48 KB L1 can't hold it); while resident, each
+   B-tile element serves ~bs multiply-adds instead of a fresh far-cache fetch.
+4. **c** — a roofline point is defined by where the bytes come from; cache-resident dot is
    a different (higher) roof.
 5. **b** — AI 0.125 ≪ ridge 9: memory-bound territory; the ceiling is AI × BW.
 6. **b** — the roofline is a ceiling given *actual* bytes; excess traffic collapses
    effective AI. The gap is the diagnosis (mental model 4).
-7. **b** — per-core miss concurrency × 64 B ÷ ~100 ns ≈ 10–15 GB/s; the socket needs many
+7. **d** — per-core miss concurrency × 64 B ÷ ~100 ns ≈ 10–15 GB/s; the socket needs many
    cores' worth of in-flight misses.
-8. **b** — turbo. Measure the clock during the run, or trust measured peak over paper.
-9. **b** — two matmuls of the same shape-cost as the forward one; hence training ≈ 3× fwd.
+8. **a** — turbo. Measure the clock during the run, or trust measured peak over paper.
+9. **d** — two matmuls of the same shape-cost as the forward one; hence training ≈ 3× fwd.
 10. **b** — GPU-util is "a kernel was running", not "the FLOPs were useful"; low MFU with
     full util is the classic small-work signature.
 

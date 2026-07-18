@@ -13,7 +13,7 @@ The ticket, as the data-eng team filed it:
 > - CPU is pinned at 100% the whole time — so it's not idling either.
 > - It got "tuned" in Q3 (there's a comment) and nobody re-measured.
 >
-> 100% CPU and 100% correct, yet ~5x too slow. Find out where the cycles go.
+> 100% CPU and 100% correct, yet 5-7x too slow. Find out where the cycles go.
 
 ## Your job
 

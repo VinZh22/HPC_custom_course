@@ -3,12 +3,16 @@
 
 PASS requires:
   - mbps >= 800 at the default 1 GB size       (the fixed code lands around
-    1600 here; the shipped code around 290 — calibrated 2026-07-18)
+    1600-2000 here; the shipped code around 290 — calibrated 2026-07-18)
   - mbps <= 30000                              (above DRAM reality for three
     passes single-threaded — the timer or the work went missing)
 
+The run is pinned to one thread (OMP_NUM_THREADS=1): the ticket is about
+where one core's cycles go — throwing cores at it is not the fix.
+
 Correctness is pytest's job (and it must STAY green through your fix).
 """
+import os
 import re
 import subprocess
 import sys
@@ -32,7 +36,8 @@ def main():
         die(f"build failed:\n{b.stderr}")
 
     p = subprocess.run([str(LAB / "zscore")], capture_output=True, text=True,
-                       timeout=1800)
+                       timeout=1800,
+                       env=dict(os.environ, OMP_NUM_THREADS="1"))
     if p.returncode != 0:
         die(f"zscore exited {p.returncode}:\n{p.stderr}")
     print(p.stdout, end="")

@@ -5,7 +5,8 @@ Implement the five TODO functions (the roofline math) and the plot; the
 measurement plumbing (building/running peakflops, STREAM, the module-00 dot
 product) is provided — it's the same subprocess/parse glue as every bench.py.
 
-Needs Lab 1 finished first: reads ../lab1_matmul/measurements.json.
+Needs Lab 1 finished first: reads ../lab1_matmul/measurements.json (re-run
+Lab 1's bench after any matmul change — this file is a snapshot, not live).
 
 Run from the repo root:  python3 module-01/labs/lab2_roofline/roofline.py
 Output (parsed by bench.py and the tests — keep the format):
@@ -26,7 +27,8 @@ REPO = LAB.parents[2]
 M0_DOT = REPO / "module-00" / "labs" / "lab2_dotprod"
 
 # Plug YOUR machine's numbers in here (lscpu + the module-00 cluster report):
-# sustained clock in GHz (grep MHz /proc/cpuinfo while peakflops runs),
+# the datasheet BASE clock in GHz — deliberately the "paper" number, so you can
+# see how far the measured peak lands above it (that gap is turbo; §1.4) —
 # fp64 SIMD lanes per vector register (AVX-512: 512/64 = 8), FMA ports per core.
 CPU_GHZ = 2.1
 SIMD_LANES_F64 = 8
@@ -166,6 +168,9 @@ def main():
 
     for name, ai, gf in kernels:
         print(f"kernel={name} ai={ai:.4f} gflops={gf:.2f}")
+    # the roofline used as a *prediction* (TODO 2 at work — bench checks the
+    # measured dot lands near this):
+    print(f"dot_predicted={attainable_gflops(ai_dot(DOT_N), peak, bw):.2f}")
 
     out_path = LAB / "roofline.png"
     plot_roofline(peak, scalar, bw, kernels, out_path)

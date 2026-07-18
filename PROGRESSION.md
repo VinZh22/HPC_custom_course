@@ -8,19 +8,18 @@ session instead of asking for context, and updates it whenever a lab or module c
 
 ## Current Status
 
-- **Current module:** 1 — not yet scaffolded (Module 0 ✅ closed 2026-07-17)
-- **Current lab:** —
-- **Next action:** compare Module 0 work against the `solutions` branch (now allowed);
-  scaffold Module 1 under the new format (results-only + MCQ + questions.md — see
-  MODULE_FORMAT.md format decision 2026-07-17)
-- **Last updated:** 2026-07-17
+- **Current module:** 1 — scaffolded 2026-07-18, no lab started yet
+- **Current lab:** 1 / Lab 1 (matmul ladder) — next up
+- **Next action:** (optionally) compare Module 0 work against the `solutions` branch —
+  still allowed; then read module-01 README §1.1–1.3 + Drepper §3 and start Lab 1
+- **Last updated:** 2026-07-18
 
 ## Modules
 
 | # | Module | Status |
 |---|---|---|
 | 0 | Setup, C Refresher & Know Your Cluster | ✅ |
-| 1 | Hardware Architecture & the Performance Mental Model | ⬜ |
+| 1 | Hardware Architecture & the Performance Mental Model | 🔶 |
 | 2 | CPU Parallelism: Threads, SIMD, OpenMP | ⬜ |
 | 3 | GPU Architecture & CUDA Programming | ⬜ |
 | 4 | Communication: MPI, Collectives & NCCL | ⬜ |
@@ -32,6 +31,19 @@ session instead of asking for context, and updates it whenever a lab or module c
 <!-- When a module is scaffolded, add a "## Module XX" section here with one checkbox per
 lab (from its README.md) and a one-line Notes field. No narrative — details live in the
 module's lab-notebook.md and report.md files. Labs are checked ✅ only with evidence. -->
+
+## Module 01 — Hardware Architecture & the Performance Mental Model
+
+- [ ] Lab 1 — matmul ladder (naive → reordered → blocked): tests green + bench PASS + results.md
+- [ ] Lab 2 — roofline: tests green + bench PASS + results.md (+ roofline.png committed)
+- [ ] Lab 3 — transformer FLOPs vs profiler: tests green + bench PASS + results.md
+- [ ] Lab 4 — common/bench v1: tests green + bench PASS + results.md
+- [ ] Diagnose — zscore_slow: findings.md (cachegrind evidence) + tests green + bench PASS
+- [ ] Self-check MCQs answered (key at the bottom of module-01/README.md)
+
+Notes: scaffolded 2026-07-18 under the results-only format (MODULE_FORMAT.md decision
+2026-07-17). Bench targets calibrated on the course machine 2026-07-18; reference
+solutions with their measured numbers live on the `solutions` branch.
 
 ## Module 00 — Setup, C Refresher & Know Your Cluster
 

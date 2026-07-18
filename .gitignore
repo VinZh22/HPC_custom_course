@@ -10,3 +10,9 @@ module-00/labs/lab2_dotprod/dotprod_O0
 module-00/labs/lab2_dotprod/dotprod_O3
 module-00/diagnose/flaky_wordcount/wordfreq
 stream
+module-01/labs/lab1_matmul/matmul
+module-01/labs/lab2_roofline/peakflops
+module-01/labs/lab2_roofline/peakflops_scalar
+module-01/diagnose/zscore_slow/zscore
+module-01/diagnose/zscore_slow/cachegrind.out*
+module-01/labs/lab1_matmul/matmul_vg

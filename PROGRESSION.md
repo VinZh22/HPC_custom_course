@@ -12,7 +12,7 @@ session instead of asking for context, and updates it whenever a lab or module c
 - **Current lab:** 1 / Lab 1 (matmul ladder) — next up
 - **Next action:** (optionally) compare Module 0 work against the `solutions` branch —
   still allowed; then read module-01 README §1.1–1.3 + Drepper §3 and start Lab 1
-- **Last updated:** 2026-07-18
+- **Last updated:** 2026-07-25 (module 02 scaffolded + calibrated; learner position unchanged)
 
 ## Modules
 
@@ -31,6 +31,26 @@ session instead of asking for context, and updates it whenever a lab or module c
 <!-- When a module is scaffolded, add a "## Module XX" section here with one checkbox per
 lab (from its README.md) and a one-line Notes field. No narrative — details live in the
 module's lab-notebook.md and report.md files. Labs are checked ✅ only with evidence. -->
+
+## Module 02 — CPU Parallelism: Threads, SIMD, OpenMP
+
+- [ ] Lab 1 — OpenMP matmul + Amdahl (`labs/lab1_omp_matmul`): tests green + bench PASS
+  + results.md (scaling.png + measurements.json committed). Depends on Module 1 Lab 1
+  (the kernel) and Lab 4 (common/bench).
+- [ ] Lab 2 — false sharing on purpose (`labs/lab2_false_sharing`): tests green + bench
+  PASS + results.md
+- [ ] Lab 3 — vs OpenBLAS, Tier 2 (`labs/lab3_openblas`): tests green + bench PASS +
+  results.md (blas_gap.json committed). Depends on Lab 1's binary.
+- [ ] Lab 4 — tokenizer pipeline scheduling (`labs/lab4_tokenizer_pipeline`): tests
+  green + bench PASS + results.md (measurements.json committed)
+- [ ] Diagnose — pairsim_stuck: findings.md (two root causes, evidence per §2.7
+  toolkit) + tests stay green + bench PASS
+- [ ] Self-check MCQs answered (key at the bottom of module-02/README.md)
+
+Notes: scaffolded 2026-07-19, calibrated + committed 2026-07-25 (results-only format).
+Bench gates calibrated on the course machine from quiet reference-solution runs;
+reference solutions + filled results live on the `solutions` branch. Labs assume
+Module 1 is done first (order matters: M1L1 kernel and M1L4 harness are prerequisites).
 
 ## Module 01 — Hardware Architecture & the Performance Mental Model
 

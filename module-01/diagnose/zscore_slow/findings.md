@@ -5,7 +5,7 @@
 
 ## Hypothesis (before touching the code)
 
-(what you think is wrong, one or two sentences)
+the loop should be reversed, outer should be over S, and inner should be over F since S is the row, and having 3 loops over S makes it revisit the same cells over
 
 ## Evidence (cachegrind)
 

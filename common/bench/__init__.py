@@ -30,12 +30,21 @@ __all__ = [
 # ------------------------------ run & parse -------------------------------
 
 
-def parse_keyvals(text):
+def parse_keyvals(text: str):
     """Every course binary prints `key=<number>` fields (module-00 convention).
     Return {key: float} for all such fields in `text`; ignore anything whose
     value doesn't parse as a float. (Your module-00 bench.py regex, verbatim.)
     """
-    raise NotImplementedError
+    matches = re.findall(r"(\w+)=([-+0-9.eE]+)", text)
+    res = {}
+    for key, val in matches:
+        try:
+            val_float = float(val)
+            res[key] = val_float
+        except ValueError:
+            pass
+
+    return res
 
 
 def run_binary(cmd, timeout=600, env_extra=None):
@@ -45,7 +54,11 @@ def run_binary(cmd, timeout=600, env_extra=None):
       and stderr (a silent 139 cost you an afternoon once — never again).
     - `env_extra`: dict merged over os.environ (e.g. {"OMP_NUM_THREADS": "1"}).
     """
-    raise NotImplementedError
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env_extra)
+    if p.returncode != 0:
+        raise RuntimeError(f"{' '.join(cmd)} exited {p.returncode}\n{p.stderr}")
+    return parse_keyvals(text=p.stdout)
+
 
 
 def best_of(fn, k, key="best", minimize=True):
@@ -53,7 +66,17 @@ def best_of(fn, k, key="best", minimize=True):
     smallest `run[key]` (largest if minimize=False). The shared-machine
     policy from module-00: the quietest run is the machine, the rest is
     neighbors."""
-    raise NotImplementedError
+    res = fn()
+    for _ in range(k-1):
+        run = fn()
+        if minimize:
+            if res[key] > run[key]:
+                res = run
+        else:
+            if res[key] < run[key]:
+                res = run
+
+    return res
 
 
 # ------------------------------ the numbers -------------------------------
@@ -61,17 +84,17 @@ def best_of(fn, k, key="best", minimize=True):
 
 def gflops(flops, seconds):
     """FLOPs + seconds -> GFLOP/s."""
-    raise NotImplementedError
+    return (flops * 1e-9)/seconds
 
 
 def gbps(nbytes, seconds):
     """Bytes moved + seconds -> GB/s (decimal GB, like STREAM)."""
-    raise NotImplementedError
+    return (nbytes * 1e-9)/seconds
 
 
 def arithmetic_intensity(flops, nbytes):
     """FLOPs per byte — the x axis of every roofline you'll ever draw."""
-    raise NotImplementedError
+    return flops/nbytes
 
 
 # ------------------------------ roofline ----------------------------------
@@ -79,12 +102,12 @@ def arithmetic_intensity(flops, nbytes):
 
 def attainable_gflops(ai, peak_gflops, bw_gbs):
     """min(compute roof, ai * memory roof) — Lab 2's TODO 2, now housed here."""
-    raise NotImplementedError
+    return min(ai*bw_gbs, peak_gflops)
 
 
 def ridge_ai(peak_gflops, bw_gbs):
     """The AI where memory-bound becomes compute-bound — Lab 2's TODO 3."""
-    raise NotImplementedError
+    return peak_gflops/bw_gbs
 
 
 def plot_roofline(peak_gflops, bw_gbs, kernels, out_path,
@@ -93,7 +116,35 @@ def plot_roofline(peak_gflops, bw_gbs, kernels, out_path,
     `kernels` is a list of (name, ai, gflops) placed as labeled points;
     `scalar_gflops`, if given, is drawn as a second (lower) compute roof.
     Import matplotlib inside and use the Agg backend (CI has no display)."""
-    raise NotImplementedError
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt  # noqa: F401
+
+    fig, ax = plt.subplots()
+
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+
+    x0, y0 = 0.000001, 0.000001
+    x1, y1 = ridge_ai(peak_gflops, bw_gbs), peak_gflops
+
+    ax.plot([x0, x1], [y0, y1], label="memory roof")
+
+    ax.plot(x1, y1, marker="o", color="red")
+
+    for name, ai, gflops in kernels:
+        ax.plot(ai, gflops, label=name, marker="x", color="black")
+
+    ax.axhline(peak_gflops, linestyle="--", label="peak GFLOP/s")
+
+    if scalar_gflops:
+        ax.axhline(scalar_gflops, linestyle="--", label="scalar GFLOP/s")
+
+    ax.set_xlabel("Arithmetic Intensity (FLOPs/byte)")
+    ax.set_ylabel("GFLOP/s")
+    ax.legend()
+    fig.savefig(out_path)
+    plt.close(fig)
 
 
 # ------------------------------ gates --------------------------------------
@@ -103,11 +154,23 @@ def check(name, ok, detail=""):
     """Print one gate line and return `ok`:
         [ ok ] <name>            or        [FAIL] <name> — <detail>
     (Same visual language as module-00's check_env.py.)"""
-    raise NotImplementedError
-
+    print(f"[{" ok " if ok else "FAIL"}] {name} {"- "+detail if not ok else ""}")
+    return ok
 
 def finish(oks):
     """The one-line verdict every bench.py ends with: print "PASS" if all
     `oks` are truthy (else "FAIL") and return the matching exit code (0/1),
     ready for sys.exit()."""
-    raise NotImplementedError
+    passed = True
+    for ok in oks:
+        if not ok:
+            passed = False
+            break
+
+    if passed:
+        print("PASS")
+        return 0
+
+    else:
+        print("FAIL")
+        return 1

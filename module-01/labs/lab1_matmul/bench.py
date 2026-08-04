@@ -44,7 +44,7 @@ LAB = Path(__file__).resolve().parent
 
 REPS, BEST_OF = 3, 2
 LADDER = ["naive", "reordered", "blocked"]
-BS_SWEEP_2048 = (64, 96, 128)
+BS_SWEEP_2048 = (64, 128, 256, 375, 512, 1024)
 
 REORDER_MIN_SPEEDUP_1024 = 4.0
 BLOCKED_MIN_SPEEDUP_1024 = 6.0

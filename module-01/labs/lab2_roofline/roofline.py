@@ -47,34 +47,34 @@ def theoretical_peak_gflops(ghz, simd_lanes_f64, fma_ports):
     An FMA counts as 2 FLOPs, and each FMA port retires one full-width vector
     FMA per cycle.
     """
-    raise NotImplementedError  # TODO 1
+    return 2*ghz*simd_lanes_f64*fma_ports
 
 
 def attainable_gflops(ai, peak_gflops, bw_gbs):
     """The roofline itself: best-case GFLOP/s for a kernel of arithmetic
     intensity `ai` (FLOPs/byte) on a machine with the given compute peak and
     memory bandwidth. One min(), two regimes."""
-    raise NotImplementedError  # TODO 2
+    return min(ai*bw_gbs, peak_gflops)
 
 
 def ridge_ai(peak_gflops, bw_gbs):
     """The AI where the two roofline regimes meet. Left of it: memory-bound.
     Right of it: compute-bound."""
-    raise NotImplementedError  # TODO 3
+    return peak_gflops/bw_gbs
 
 
 def ai_dot(n):
     """Arithmetic intensity of dot(x, y) on two fp64 vectors of length n:
     FLOPs performed / bytes that must move from DRAM (you counted both in
     module-00 lab 2)."""
-    raise NotImplementedError  # TODO 4
+    return 1/8
 
 
 def ai_matmul_min_traffic(n):
     """AI of an n x n fp64 matmul under MINIMUM COMPULSORY traffic: each of
     A, B is read once, C is read and written once — 4·n² doubles total.
     (A cache-oblivious ideal; real kernels move more. That gap is Lab 1.)"""
-    raise NotImplementedError  # TODO 5
+    return n * (1/16)
 
 
 def plot_roofline(peak_gflops, scalar_gflops, bw_gbs, kernels, out_path):
@@ -94,9 +94,32 @@ def plot_roofline(peak_gflops, scalar_gflops, bw_gbs, kernels, out_path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt  # noqa: F401
 
-    raise NotImplementedError  # TODO 6
+    fig, ax = plt.subplots()
 
+    ax.set_xscale("log")
+    ax.set_yscale("log")
 
+    x0, y0 = 0, 0
+    x1, y1 = ridge_ai(peak_gflops, bw_gbs), peak_gflops
+
+    ax.plot([x0, x1], [y0, y1], label="memory roof")
+
+    ax.plot(x1, y1, marker="o", color="red")
+
+    for name, ai, gflops in kernels:
+        ax.plot(ai, gflops, label=name, marker="x", color="black")
+
+    ax.axhline(peak_gflops, linestyle="--", label="peak GFLOP/s")
+
+    ax.axhline(scalar_gflops, linestyle="--", label="scalar GFLOP/s")
+
+    ax.set_xlabel("Arithmetic Intensity (FLOPs/byte)")
+    ax.set_ylabel("GFLOP/s")
+    ax.legend()
+    fig.savefig(out_path)
+    plt.close(fig)
+
+    
 # ------------------------------ provided glue ------------------------------
 
 

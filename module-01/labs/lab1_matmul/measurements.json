@@ -1,0 +1,40 @@
+{
+  "n": 1024,
+  "reps": 3,
+  "best_of": 2,
+  "variants": {
+    "naive": {
+      "best": 3.432,
+      "median": 3.44,
+      "gflops": 0.63
+    },
+    "reordered": {
+      "best": 0.2568,
+      "median": 0.257,
+      "gflops": 8.36
+    },
+    "blocked": {
+      "best": 0.1921,
+      "median": 0.1923,
+      "gflops": 11.18
+    }
+  },
+  "n2048": {
+    "reordered": {
+      "best": 1.954,
+      "median": 1.965,
+      "gflops": 8.79
+    },
+    "blocked": {
+      "best": 1.356,
+      "median": 1.395,
+      "gflops": 12.67,
+      "best_bs": 256
+    }
+  },
+  "context": {
+    "machine": "77ea31dc4185",
+    "command": "./matmul <n> <reps> <variant> [bs]",
+    "flags": "-O3 -march=native (see Makefile)"
+  }
+}

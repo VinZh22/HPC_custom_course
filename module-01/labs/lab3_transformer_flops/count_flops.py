@@ -42,56 +42,65 @@ def n_matmul_params(cfg: GPTConfig) -> int:
 
 def flops_attn_qkv(cfg: GPTConfig) -> float:
     """The three [B·S x d] @ [d x d] projections producing Q, K, V."""
-    raise NotImplementedError  # TODO 1
+    b = cfg.batch
+    d = cfg.d_model
+    s = cfg.seq_len
+    return 6*b*s*d*d
 
 
 def flops_attn_scores(cfg: GPTConfig) -> float:
     """Q @ Kᵀ: per head, [S x d/H] @ [d/H x S] — batch and heads multiply.
     (The causal mask discards half of it AFTER it is computed — this model,
     like any non-flash attention, pays for the full S x S matrix.)"""
-    raise NotImplementedError  # TODO 2
+    return cfg.n_heads * 2 * cfg.seq_len * (cfg.d_model // cfg.n_heads) * cfg.seq_len * cfg.batch
 
 
 def flops_attn_av(cfg: GPTConfig) -> float:
     """attn @ V: per head, [S x S] @ [S x d/H]."""
-    raise NotImplementedError  # TODO 3
+    return 2 * cfg.seq_len**2 * cfg.d_model * cfg.batch
 
 
 def flops_attn_out(cfg: GPTConfig) -> float:
     """The output projection [B·S x d] @ [d x d]."""
-    raise NotImplementedError  # TODO 4
+    b = cfg.batch
+    d = cfg.d_model
+    s = cfg.seq_len
+    return 2*b*s*d*d
 
 
 def flops_mlp(cfg: GPTConfig) -> float:
     """Up projection [B·S x d] @ [d x d_ff], then down [B·S x d_ff] @ [d_ff x d]."""
-    raise NotImplementedError  # TODO 5
+    b = cfg.batch
+    d = cfg.d_model
+    s = cfg.seq_len
+    return 2 * b * s * d * cfg.d_ff + 2 * b * s * cfg.d_ff * d
 
 
 def flops_block(cfg: GPTConfig) -> float:
     """One transformer block = attention (qkv + scores + av + out) + MLP."""
-    raise NotImplementedError  # TODO 6
+    return flops_attn_qkv(cfg) + flops_attn_scores(cfg) + flops_attn_av(cfg) + flops_attn_out(cfg) + flops_mlp(cfg)
 
 
 def flops_lm_head(cfg: GPTConfig) -> float:
     """[B·S x d] @ [d x vocab]."""
-    raise NotImplementedError  # TODO 7
+    return 2 * cfg.batch * cfg.seq_len * cfg.d_model * cfg.vocab
 
 
 def flops_forward(cfg: GPTConfig) -> float:
     """The whole model: n_layers blocks + lm_head (embeddings are lookups)."""
-    raise NotImplementedError  # TODO 8
+    return cfg.n_layers * flops_block(cfg) + flops_lm_head(cfg)
 
 
 def flops_forward_backward(cfg: GPTConfig) -> float:
     """Forward + backward (see the convention in the module docstring)."""
-    raise NotImplementedError  # TODO 9
+    return 3 * flops_forward(cfg)
 
 
 def flops_6nd(cfg: GPTConfig) -> float:
     """The famous estimate: training cost ≈ 6·N·D FLOPs, N = matmul params
     (use n_matmul_params), D = number of tokens processed (here: one batch).
     bench.py shows you how close it lands to your exact count."""
-    raise NotImplementedError  # TODO 10
+    return 6 * n_matmul_params(cfg) * cfg.batch * cfg.seq_len
 
 
 def mfu(tokens_per_sec: float, cfg: GPTConfig, peak_flops_per_sec: float) -> float:
@@ -99,4 +108,4 @@ def mfu(tokens_per_sec: float, cfg: GPTConfig, peak_flops_per_sec: float) -> flo
     training throughput actually represents.
     (achieved training FLOP/s, from flops_forward_backward per token and the
     token rate) / (peak FLOP/s). Returns a fraction in [0, 1]-ish."""
-    raise NotImplementedError  # TODO 11
+    return ((flops_forward_backward(cfg)/(cfg.batch * cfg.seq_len)) * tokens_per_sec) / (peak_flops_per_sec)

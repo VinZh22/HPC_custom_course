@@ -58,8 +58,15 @@ typedef void (*mm_fn)(const double *A, const double *B, double *C,
  * Nothing clever. This is the baseline everything else is measured against. */
 void matmul_naive(const double *A, const double *B, double *C,
                   size_t n, size_t bs) {
-    (void)A; (void)B; (void)C; (void)n; (void)bs;
-    /* TODO 1 */
+    (void)bs;
+    // suppose C is empty
+    for (size_t i=0; i<n; i++){
+        for (size_t j=0; j<n; j++){
+            for (size_t k=0; k<n; k++){
+                C[i*n + j] += A[i*n + k] * B[k*n + j];
+            }
+        }
+    }
 }
 
 /* TODO 2 — reordered: the SAME three loops, in a different order — nothing
@@ -68,8 +75,19 @@ void matmul_naive(const double *A, const double *B, double *C,
  * choice against the measurement: bench.py requires a real speedup. */
 void matmul_reordered(const double *A, const double *B, double *C,
                       size_t n, size_t bs) {
-    (void)A; (void)B; (void)C; (void)n; (void)bs;
-    /* TODO 2 */
+    (void)bs;
+    // suppose C is empty
+    for (size_t i=0; i<n; i++){
+        for (size_t k=0; k<n; k++){
+            for (size_t j=0; j<n; j++){
+                C[i*n + j] += A[i*n + k] * B[k*n + j];
+            }
+        }
+    }
+}
+
+static inline size_t min_size(size_t a, size_t b) {
+    return (a < b) ? a : b;
 }
 
 /* TODO 3 — blocked (tiled): three outer loops walk bs × bs tiles; inside a
@@ -78,14 +96,27 @@ void matmul_reordered(const double *A, const double *B, double *C,
  * Correctness first, then tune DEFAULT_BS against your cache sizes. */
 void matmul_blocked(const double *A, const double *B, double *C,
                     size_t n, size_t bs) {
-    (void)A; (void)B; (void)C; (void)n; (void)bs;
-    /* TODO 3 */
+    // not sure if padding for cases where n not divisible by bs is worth it
+    size_t tile_n = n/bs;
+    if (tile_n*bs != n) tile_n++;
+    for (size_t i_tile=0; i_tile<tile_n; i_tile++){
+        for (size_t j_tile=0; j_tile<tile_n; j_tile++){
+            for (size_t k_tile=0; k_tile<tile_n; k_tile++){
+                for (size_t i=i_tile*bs; i<min_size(n, i_tile*bs + bs); i++){
+                    for (size_t k=k_tile*bs; k<min_size(n, k_tile*bs + bs); k++){
+                        for (size_t j=j_tile*bs; j<min_size(n, j_tile*bs + bs); j++){
+                            C[i*n + j] += A[i*n + k] * B[k*n + j];
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 /* TODO 4 — FLOPs of one n × n matmul (multiplies + adds, as in Module 0). */
 static double matmul_flops(size_t n) {
-    (void)n;
-    return 0.0; /* TODO 4 */
+    return 2*n*n*n;
 }
 
 /* ---------------------------- provided main ---------------------------- */

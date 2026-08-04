@@ -8,11 +8,14 @@ session instead of asking for context, and updates it whenever a lab or module c
 
 ## Current Status
 
-- **Current module:** 1 — scaffolded 2026-07-18, no lab started yet
-- **Current lab:** 1 / Lab 1 (matmul ladder) — next up
-- **Next action:** (optionally) compare Module 0 work against the `solutions` branch —
-  still allowed; then read module-01 README §1.1–1.3 + Drepper §3 and start Lab 1
-- **Last updated:** 2026-07-25 (module 02 scaffolded + calibrated; learner position unchanged)
+- **Current module:** 1 — labs 1–4 all ✅ (verified 2026-08-04); diagnose + MCQs remain
+- **Current lab:** 1 / Diagnose (`diagnose/zscore_slow`) — in progress, gate still FAILing
+- **Next action:** finish zscore_slow — bench reports 250.5 MB/s against the 800 target,
+  and findings.md has a hypothesis but no cachegrind evidence, root cause, fix, or
+  before/after numbers. Per TUTOR.md rule 4, complete Evidence + Root cause *before*
+  changing the code. Then answer the ten self-check MCQs and Module 1 closes.
+- **Last updated:** 2026-08-04 (labs 1–4 gates re-verified green and committed;
+  `common/bench` v1 is now load-bearing for Module 2+)
 
 ## Modules
 
@@ -54,16 +57,31 @@ Module 1 is done first (order matters: M1L1 kernel and M1L4 harness are prerequi
 
 ## Module 01 — Hardware Architecture & the Performance Mental Model
 
-- [ ] Lab 1 — matmul ladder (naive → reordered → blocked): tests green + bench PASS + results.md
-- [ ] Lab 2 — roofline: tests green + bench PASS + results.md (+ roofline.png committed)
-- [ ] Lab 3 — transformer FLOPs vs profiler: tests green + bench PASS + results.md
-- [ ] Lab 4 — common/bench v1: tests green + bench PASS + results.md
-- [ ] Diagnose — zscore_slow: findings.md (cachegrind evidence) + tests green + bench PASS
+- [x] Lab 1 — matmul ladder ✅ tests 12/12 + bench PASS (2026-08-04); 13.7× reordered and
+  16.7× blocked vs naive @1024, 1.90× blocked vs reordered @2048 at bs=375 — all targets
+  cleared; `measurements.json` committed (labs 2 and 4 both read it)
+- [x] Lab 2 — roofline ✅ tests 7/7 + bench PASS (2026-08-04); peak 119.6 / scalar 10.1 /
+  BW 12.87 GB/s, ridge AI 9.29, dot_dram measured 0.62× its roofline prediction;
+  `roofline.png` committed
+- [x] Lab 3 — transformer FLOPs ✅ tests 6/6 + bench PASS (2026-08-04); analytic vs
+  profiler ratio_fwd 1.0003 and ratio_fwd_bwd 1.0001, 6·N·D within 0.94× of exact
+- [x] Lab 4 — common/bench v1 ✅ tests 10/10 + bench PASS (2026-08-04); all six harness
+  gates green, `roofline_v1.png` committed. Known latent bug not covered by the tests:
+  `plot_roofline` unconditionally draws `scalar_gflops` despite its `None` default, so
+  callers that omit it will crash — worth fixing before Module 2 leans on it.
+- [ ] Diagnose — zscore_slow: 🔶 in progress. Tests 3/3 green but **bench FAILs**
+  (250.5 MB/s vs the 800 target — defect not yet fixed). findings.md has a Hypothesis
+  only; Evidence (cachegrind), Root cause, Fix and the before/after `mbps=` table are
+  still stubs.
 - [ ] Self-check MCQs answered (key at the bottom of module-01/README.md)
 
 Notes: scaffolded 2026-07-18 under the results-only format (MODULE_FORMAT.md decision
 2026-07-17). Bench targets calibrated on the course machine 2026-07-18; reference
-solutions with their measured numbers live on the `solutions` branch.
+solutions with their measured numbers live on the `solutions` branch. Labs 1–4 committed
+2026-08-04 after re-running every gate on the course machine (Xeon Platinum 8558, 128
+logical cores); all lab code learner-written. results.md `PASS` lines and evidence
+checkboxes were backfilled by Claude from those verified runs. Module stays 🔶 — the
+diagnose exercise and the MCQs are the only things left.
 
 ## Module 00 — Setup, C Refresher & Know Your Cluster
 

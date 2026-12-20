@@ -26,10 +26,12 @@ session instead of asking for context, and updates it whenever a lab or module c
 | 2 | CPU Parallelism: Threads, SIMD, OpenMP | ⬜ |
 | 3 | GPU Architecture & CUDA Programming | ⬜ |
 | 4 | Communication: MPI, Collectives & NCCL | ⬜ |
-| 5 | Distributed Training of Deep Networks | ⬜ |
+| 5 | Distributed Training: FSDP2, `torch.compile`, 5D Parallelism & FP8 | ⬜ |
+| 5B | *(Optional Track)* Compiler-Driven Distributed ML: JAX, XLA & Pallas | ⬜ |
 | 6 | Optimized Inference & Serving | ⬜ |
-| 7 | Clusters, Systems & Production Concerns | ⬜ |
-| 8 | Capstone | ⬜ |
+| 7 | Distributed RL & Post-Training Runtime Systems | ⬜ |
+| 8 | Clusters, Systems & Production Concerns | ⬜ |
+| 9 | Capstone | ⬜ |
 
 <!-- When a module is scaffolded, add a "## Module XX" section here with one checkbox per
 lab (from its README.md) and a one-line Notes field. No narrative — details live in the

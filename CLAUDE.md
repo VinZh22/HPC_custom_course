@@ -4,8 +4,10 @@ This repo is a self-paced course teaching HPC for AI (architecture, CUDA, distri
 training, optimized inference) to a learner with ML/DL/LLM and applied-math background,
 rusty C/C++, and access to a real multi-GPU cluster.
 
-- **COURSE_PLAN.md** — the syllabus: 9 modules, topics, labs, milestones. Follow it when
-  generating content; update it if scope changes are agreed with the learner.
+- **COURSE_PLAN.md** — the syllabus: 10 core modules + optional 5B (JAX/XLA/Pallas), topics, labs,
+  milestones, and the zero-overlap boundary with the companion theory repo `LLM_course`. Follow it
+  when generating content (cite `LLM_course` for full architectural/algorithmic derivations
+  instead of duplicating them); update it if scope changes are agreed with the learner.
 - **MODULE_FORMAT.md** — the template every module MUST follow (or consciously deviate
   from). Read it before generating any module content.
 - **PROGRESSION.md** — where the learner currently is. Read it at the start of every

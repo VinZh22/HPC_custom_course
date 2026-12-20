@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748B" stroke-width="1" stroke-opacity="0.28"/>
+    </pattern>
+    
+  </defs>
+  <rect x="0" y="0" width="760" height="410" fill="#FFFFFF"/>
+<rect x="12.0" y="10.0" width="316.0" height="390.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">A. MESI Per-Line Coherence Protocol</text>
+<text x="24.0" y="44.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="start">Hardware tracks ownership per 64-byte cache line</text>
+<path d="M 252 242 C 266 208, 266 186, 252 154" fill="none" stroke="#15803D" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
+<text x="292.0" y="198.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#15803D" text-anchor="middle">PrRd (sole)</text>
+<path d="M 206 116 C 180 100, 164 100, 138 116" fill="none" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrow-red)"/>
+<text x="172.0" y="98.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">PrWr (silent)</text>
+<path d="M 208 282 C 180 298, 164 298, 136 282" fill="none" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<text x="172.0" y="306.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#2563EB" text-anchor="middle">PrRd (shared)</text>
+<path d="M 86 242 C 70 208, 70 186, 86 154" fill="none" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+<text x="48.0" y="194.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">PrWr /</text>
+<text x="48.0" y="205.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">BusRdX</text>
+<path d="M 134 152 C 172 184, 184 208, 214 244" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrow-red)"/>
+<rect x="164.0" y="174.0" width="72.0" height="34.0" rx="3" fill="#F8FAFC" stroke="none" stroke-width="0"/>
+<text x="200.0" y="185.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">Remote write</text>
+<text x="200.0" y="195.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="normal" font-style="normal" fill="#B91C1C" text-anchor="middle">(Invalidate +</text>
+<text x="200.0" y="204.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="normal" font-style="normal" fill="#B91C1C" text-anchor="middle">line transfer)</text>
+<path d="M 208 250 C 166 220, 152 198, 126 156" fill="none" stroke="#B45309" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+<text x="144.0" y="224.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#B45309" text-anchor="middle">PrWr miss</text>
+<rect x="54.0" y="104.0" width="92.0" height="48.0" rx="8" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.6"/>
+<text x="100.0" y="125.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">Modified (M)</text>
+<text x="100.0" y="140.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Dirty, exclusive</text>
+<rect x="198.0" y="104.0" width="92.0" height="48.0" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="1.6"/>
+<text x="244.0" y="125.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#15803D" text-anchor="middle">Exclusive (E)</text>
+<text x="244.0" y="140.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Clean, sole copy</text>
+<rect x="54.0" y="244.0" width="92.0" height="48.0" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+<text x="100.0" y="265.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">Shared (S)</text>
+<text x="100.0" y="280.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Clean, &gt;=1 copies</text>
+<rect x="198.0" y="244.0" width="92.0" height="48.0" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="1.6"/>
+<text x="244.0" y="265.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#334155" text-anchor="middle">Invalid (I)</text>
+<text x="244.0" y="280.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Not present</text>
+<rect x="24.0" y="326.0" width="292.0" height="62.0" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.0"/>
+<text x="34.0" y="342.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="start">False-sharing ping-pong cycle (M -&gt; I -&gt; M):</text>
+<text x="34.0" y="356.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Two cores writing distinct 8 B variables in the same</text>
+<text x="34.0" y="368.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">64 B line trigger continuous BusRdX invalidations</text>
+<text x="34.0" y="380.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">(~100+ cycles/bounce, invisible to single-thread runs).</text>
+<rect x="340.0" y="10.0" width="408.0" height="390.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="352.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">B. Lab 2 Memory Layout Experiment (hist.c, 64 B Lines)</text>
+<rect x="352.0" y="44.0" width="384.0" height="114.0" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.1"/>
+<text x="362.0" y="60.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="start">1. hist_columns: counts[bin][tid]  —  FALSE SHARING</text>
+<rect x="368.0" y="72.0" width="352.0" height="30.0" rx="3" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.4"/>
+<text x="390.0" y="85.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">T0</text>
+<text x="390.0" y="97.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">8 B</text>
+<line x1="412.0" y1="72.0" x2="412.0" y2="102.0" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="434.0" y="85.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">T1</text>
+<text x="434.0" y="97.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">8 B</text>
+<line x1="456.0" y1="72.0" x2="456.0" y2="102.0" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="478.0" y="85.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">T2</text>
+<text x="478.0" y="97.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">8 B</text>
+<line x1="500.0" y1="72.0" x2="500.0" y2="102.0" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="522.0" y="85.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">T3</text>
+<text x="522.0" y="97.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">8 B</text>
+<line x1="544.0" y1="72.0" x2="544.0" y2="102.0" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="566.0" y="85.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">T4</text>
+<text x="566.0" y="97.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">8 B</text>
+<line x1="588.0" y1="72.0" x2="588.0" y2="102.0" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="610.0" y="85.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">T5</text>
+<text x="610.0" y="97.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">8 B</text>
+<line x1="632.0" y1="72.0" x2="632.0" y2="102.0" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="654.0" y="85.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">T6</text>
+<text x="654.0" y="97.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">8 B</text>
+<line x1="676.0" y1="72.0" x2="676.0" y2="102.0" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="698.0" y="85.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">T7</text>
+<text x="698.0" y="97.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">8 B</text>
+<text x="544.0" y="116.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">&lt;--------- Single 64-byte cache line (8 threads fight!) ---------&gt;</text>
+<line x1="392.0" y1="128.0" x2="696.0" y2="128.0" stroke="#B91C1C" stroke-width="1.4" marker-start="url(#arrow-red)" marker-end="url(#arrow-red)"/>
+<text x="544.0" y="144.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Core 0..7 bounce line M &lt;-&gt; I on every increment (~10x slower)</text>
+<rect x="352.0" y="168.0" width="384.0" height="108.0" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="362.0" y="184.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="start">2. hist_padded: alignas(64) per-thread stride  —  ISOLATED</text>
+<rect x="368.0" y="196.0" width="110.0" height="32.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+<rect x="368.0" y="196.0" width="36.0" height="32.0" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1.0"/>
+<text x="386.0" y="215.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">T0</text>
+<text x="441.0" y="215.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">pad (56 B)</text>
+<text x="423.0" y="240.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#2563EB" text-anchor="middle">Line 0 (64 B)</text>
+<rect x="488.0" y="196.0" width="110.0" height="32.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+<rect x="488.0" y="196.0" width="36.0" height="32.0" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1.0"/>
+<text x="506.0" y="215.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">T1</text>
+<text x="561.0" y="215.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">pad (56 B)</text>
+<text x="543.0" y="240.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#2563EB" text-anchor="middle">Line 1 (64 B)</text>
+<rect x="608.0" y="196.0" width="110.0" height="32.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+<rect x="608.0" y="196.0" width="36.0" height="32.0" rx="2" fill="#2563EB" stroke="#2563EB" stroke-width="1.0"/>
+<text x="626.0" y="215.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">T2</text>
+<text x="681.0" y="215.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">pad (56 B)</text>
+<text x="663.0" y="240.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#2563EB" text-anchor="middle">Line 2 (64 B)</text>
+<text x="544.0" y="260.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Same algorithm, layout-only change -&gt; proves coherence mechanism (&gt;= 6x win)</text>
+<rect x="352.0" y="286.0" width="384.0" height="102.0" rx="5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.2"/>
+<text x="362.0" y="302.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#15803D" text-anchor="start">3. hist_private: stack-local uint64_t local[16]  —  IDIOMATIC</text>
+<rect x="368.0" y="314.0" width="72.0" height="34.0" rx="3" fill="#DCFCE7" stroke="#15803D" stroke-width="1.1"/>
+<text x="404.0" y="328.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#15803D" text-anchor="middle">T0 stack</text>
+<text x="404.0" y="341.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.3" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">local[16]</text>
+<line x1="440.0" y1="331.0" x2="636.0" y2="331.0" stroke="#15803D" stroke-width="1.0" stroke-dasharray="2,2"/>
+<rect x="452.0" y="314.0" width="72.0" height="34.0" rx="3" fill="#DCFCE7" stroke="#15803D" stroke-width="1.1"/>
+<text x="488.0" y="328.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#15803D" text-anchor="middle">T1 stack</text>
+<text x="488.0" y="341.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.3" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">local[16]</text>
+<line x1="524.0" y1="331.0" x2="636.0" y2="331.0" stroke="#15803D" stroke-width="1.0" stroke-dasharray="2,2"/>
+<rect x="536.0" y="314.0" width="72.0" height="34.0" rx="3" fill="#DCFCE7" stroke="#15803D" stroke-width="1.1"/>
+<text x="572.0" y="328.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#15803D" text-anchor="middle">T2 stack</text>
+<text x="572.0" y="341.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.3" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">local[16]</text>
+<line x1="608.0" y1="331.0" x2="636.0" y2="331.0" stroke="#15803D" stroke-width="1.0" stroke-dasharray="2,2"/>
+<rect x="638.0" y="314.0" width="86.0" height="34.0" rx="3" fill="#15803D" stroke="#15803D" stroke-width="1.0"/>
+<text x="681.0" y="329.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">1x Merge</text>
+<text x="681.0" y="341.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.2" font-weight="normal" font-style="normal" fill="#FFFFFF" text-anchor="middle">critical/red.</text>
+<text x="544.0" y="368.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Private L1 lines by construction; zero shared array, zero padding math</text>
+</svg>

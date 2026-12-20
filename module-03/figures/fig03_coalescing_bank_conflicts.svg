@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 415" width="760" height="415">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="760" height="415" fill="#FFFFFF"/>
+<rect x="12.0" y="10.0" width="362.0" height="395.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="bold" fill="#1B365D" text-anchor="start">A. Global Memory Coalescing (128 B Cache Lines)</text>
+<text x="24.0" y="44.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="normal" fill="#64748B" text-anchor="start">A 32-thread warp issues memory requests together</text>
+<rect x="24.0" y="58.0" width="338.0" height="150.0" rx="5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.1"/>
+<text x="34.0" y="74.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#15803D" text-anchor="start">1. Coalesced (row-major A[row * N + col]): 1 Transaction</text>
+<rect x="42.0" y="84.0" width="30.0" height="18.0" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="0.8"/>
+<text x="57.0" y="96.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#15803D" text-anchor="middle">T0</text>
+<line x1="57.0" y1="102.0" x2="57.0" y2="132.0" stroke="#15803D" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<rect x="80.0" y="84.0" width="30.0" height="18.0" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="0.8"/>
+<text x="95.0" y="96.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#15803D" text-anchor="middle">T1</text>
+<line x1="95.0" y1="102.0" x2="95.0" y2="132.0" stroke="#15803D" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<rect x="118.0" y="84.0" width="30.0" height="18.0" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="0.8"/>
+<text x="133.0" y="96.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#15803D" text-anchor="middle">T2</text>
+<line x1="133.0" y1="102.0" x2="133.0" y2="132.0" stroke="#15803D" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<rect x="156.0" y="84.0" width="30.0" height="18.0" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="0.8"/>
+<text x="171.0" y="96.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#15803D" text-anchor="middle">T3</text>
+<line x1="171.0" y1="102.0" x2="171.0" y2="132.0" stroke="#15803D" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<rect x="194.0" y="84.0" width="30.0" height="18.0" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="0.8"/>
+<text x="209.0" y="96.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#15803D" text-anchor="middle">T4</text>
+<line x1="209.0" y1="102.0" x2="209.0" y2="132.0" stroke="#15803D" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<rect x="232.0" y="84.0" width="30.0" height="18.0" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="0.8"/>
+<text x="247.0" y="96.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#15803D" text-anchor="middle">T5</text>
+<line x1="247.0" y1="102.0" x2="247.0" y2="132.0" stroke="#15803D" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<rect x="270.0" y="84.0" width="30.0" height="18.0" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="0.8"/>
+<text x="285.0" y="96.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#15803D" text-anchor="middle">T6</text>
+<line x1="285.0" y1="102.0" x2="285.0" y2="132.0" stroke="#15803D" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<rect x="308.0" y="84.0" width="30.0" height="18.0" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="0.8"/>
+<text x="323.0" y="96.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#15803D" text-anchor="middle">T7</text>
+<line x1="323.0" y1="102.0" x2="323.0" y2="132.0" stroke="#15803D" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<rect x="38.0" y="136.0" width="310.0" height="28.0" rx="3" fill="#15803D" stroke="#102340" stroke-width="1.0"/>
+<text x="193.0" y="154.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Single 128-Byte Cache Line (100% bus utilization)</text>
+<text x="193.0" y="182.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" fill="#334155" text-anchor="middle">32 fp32 words fetched in 1 coalesced burst -&gt; near 4.8 TB/s</text>
+<text x="193.0" y="196.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" fill="#64748B" text-anchor="middle">(Adjacent threadIdx.x maps to adjacent memory addresses)</text>
+<rect x="24.0" y="220.0" width="338.0" height="172.0" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.1"/>
+<text x="34.0" y="236.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#B91C1C" text-anchor="start">2. Uncoalesced (stride-N column walk): 32 Transactions!</text>
+<rect x="46.0" y="246.0" width="32.0" height="18.0" rx="2" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="62.0" y="258.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">T0</text>
+<line x1="62.0" y1="264.0" x2="62.0" y2="294.0" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrow-red)"/>
+<rect x="36.0" y="298.0" width="64.0" height="26.0" rx="2" fill="#F1F5F9" stroke="#B91C1C" stroke-width="0.9"/>
+<rect x="36.0" y="298.0" width="12.0" height="26.0" rx="1" fill="#B91C1C" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="74.0" y="314.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="6.8" font-weight="normal" fill="#64748B" text-anchor="middle">wasted</text>
+<text x="68.0" y="337.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" fill="#B91C1C" text-anchor="middle">Line 0</text>
+<rect x="122.0" y="246.0" width="32.0" height="18.0" rx="2" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="138.0" y="258.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">T1</text>
+<line x1="138.0" y1="264.0" x2="138.0" y2="294.0" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrow-red)"/>
+<rect x="112.0" y="298.0" width="64.0" height="26.0" rx="2" fill="#F1F5F9" stroke="#B91C1C" stroke-width="0.9"/>
+<rect x="112.0" y="298.0" width="12.0" height="26.0" rx="1" fill="#B91C1C" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="150.0" y="314.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="6.8" font-weight="normal" fill="#64748B" text-anchor="middle">wasted</text>
+<text x="144.0" y="337.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" fill="#B91C1C" text-anchor="middle">Line 1</text>
+<rect x="198.0" y="246.0" width="32.0" height="18.0" rx="2" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="214.0" y="258.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">T2</text>
+<line x1="214.0" y1="264.0" x2="214.0" y2="294.0" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrow-red)"/>
+<rect x="188.0" y="298.0" width="64.0" height="26.0" rx="2" fill="#F1F5F9" stroke="#B91C1C" stroke-width="0.9"/>
+<rect x="188.0" y="298.0" width="12.0" height="26.0" rx="1" fill="#B91C1C" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="226.0" y="314.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="6.8" font-weight="normal" fill="#64748B" text-anchor="middle">wasted</text>
+<text x="220.0" y="337.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" fill="#B91C1C" text-anchor="middle">Line 2</text>
+<rect x="274.0" y="246.0" width="32.0" height="18.0" rx="2" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="290.0" y="258.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#B91C1C" text-anchor="middle">T3</text>
+<line x1="290.0" y1="264.0" x2="290.0" y2="294.0" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrow-red)"/>
+<rect x="264.0" y="298.0" width="64.0" height="26.0" rx="2" fill="#F1F5F9" stroke="#B91C1C" stroke-width="0.9"/>
+<rect x="264.0" y="298.0" width="12.0" height="26.0" rx="1" fill="#B91C1C" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="302.0" y="314.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="6.8" font-weight="normal" fill="#64748B" text-anchor="middle">wasted</text>
+<text x="296.0" y="337.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" fill="#B91C1C" text-anchor="middle">Line 3</text>
+<text x="193.0" y="362.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="bold" fill="#B91C1C" text-anchor="middle">32 separate 32B sectors fetched; 87.5%-97% of bytes discarded!</text>
+<text x="193.0" y="378.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="middle">Effective bandwidth collapses ~8x-16x below HBM3e peak.</text>
+<rect x="386.0" y="10.0" width="362.0" height="395.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="398.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="bold" fill="#1B365D" text-anchor="start">B. Shared Memory: 32 Banks (4 B Wide) &amp; Padding</text>
+<text x="398.0" y="44.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8.2" font-weight="normal" fill="#0F766E" text-anchor="start">bank(addr) = (addr / 4) mod 32  (for fp32 arrays)</text>
+<rect x="398.0" y="58.0" width="338.0" height="150.0" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.1"/>
+<text x="408.0" y="74.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#B91C1C" text-anchor="start">1. tile[32][32] Column Read: 32-Way Bank Conflict!</text>
+<rect x="412.0" y="84.0" width="42.0" height="16.0" rx="2" fill="#B91C1C" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="433.0" y="95.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">B0</text>
+<rect x="456.0" y="84.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="477.0" y="95.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B1</text>
+<rect x="500.0" y="84.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="521.0" y="95.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B2</text>
+<rect x="544.0" y="84.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="565.0" y="95.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B3</text>
+<rect x="588.0" y="84.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="609.0" y="95.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B4</text>
+<rect x="632.0" y="84.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="653.0" y="95.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B5</text>
+<rect x="676.0" y="84.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="697.0" y="95.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B31</text>
+<rect x="412.0" y="102.0" width="42.0" height="16.0" rx="2" fill="#B91C1C" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="433.0" y="113.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">B0</text>
+<rect x="456.0" y="102.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="477.0" y="113.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B1</text>
+<rect x="500.0" y="102.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="521.0" y="113.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B2</text>
+<rect x="544.0" y="102.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="565.0" y="113.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B3</text>
+<rect x="588.0" y="102.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="609.0" y="113.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B4</text>
+<rect x="632.0" y="102.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="653.0" y="113.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B5</text>
+<rect x="676.0" y="102.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="697.0" y="113.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B31</text>
+<rect x="412.0" y="120.0" width="42.0" height="16.0" rx="2" fill="#B91C1C" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="433.0" y="131.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">B0</text>
+<rect x="456.0" y="120.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="477.0" y="131.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B1</text>
+<rect x="500.0" y="120.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="521.0" y="131.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B2</text>
+<rect x="544.0" y="120.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="565.0" y="131.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B3</text>
+<rect x="588.0" y="120.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="609.0" y="131.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B4</text>
+<rect x="632.0" y="120.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="653.0" y="131.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B5</text>
+<rect x="676.0" y="120.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="697.0" y="131.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B31</text>
+<rect x="412.0" y="138.0" width="42.0" height="16.0" rx="2" fill="#B91C1C" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="433.0" y="149.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">B0</text>
+<rect x="456.0" y="138.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="477.0" y="149.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B1</text>
+<rect x="500.0" y="138.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="521.0" y="149.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B2</text>
+<rect x="544.0" y="138.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="565.0" y="149.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B3</text>
+<rect x="588.0" y="138.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="609.0" y="149.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B4</text>
+<rect x="632.0" y="138.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="653.0" y="149.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B5</text>
+<rect x="676.0" y="138.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="697.0" y="149.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B31</text>
+<text x="567.0" y="174.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="bold" fill="#B91C1C" text-anchor="middle">Column 0 puts ALL 32 rows into Bank 0 -&gt; serialized 32x!</text>
+<text x="567.0" y="192.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="middle">Threads T0..T31 wait in line for the same SRAM port.</text>
+<rect x="398.0" y="220.0" width="338.0" height="172.0" rx="5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.1"/>
+<text x="408.0" y="236.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#15803D" text-anchor="start">2. Padded tile[32][33]: Conflict-Free (1 Cycle)!</text>
+<rect x="412.0" y="248.0" width="42.0" height="16.0" rx="2" fill="#15803D" stroke="#15803D" stroke-width="0.8"/>
+<text x="433.0" y="259.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">B0</text>
+<rect x="456.0" y="248.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="477.0" y="259.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B1</text>
+<rect x="500.0" y="248.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="521.0" y="259.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B2</text>
+<rect x="544.0" y="248.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="565.0" y="259.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B3</text>
+<rect x="588.0" y="248.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="609.0" y="259.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B4</text>
+<rect x="632.0" y="248.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="653.0" y="259.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B5</text>
+<rect x="676.0" y="248.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="697.0" y="259.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">pad</text>
+<rect x="412.0" y="266.0" width="42.0" height="16.0" rx="2" fill="#15803D" stroke="#15803D" stroke-width="0.8"/>
+<text x="433.0" y="277.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">B1</text>
+<rect x="456.0" y="266.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="477.0" y="277.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B2</text>
+<rect x="500.0" y="266.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="521.0" y="277.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B3</text>
+<rect x="544.0" y="266.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="565.0" y="277.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B4</text>
+<rect x="588.0" y="266.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="609.0" y="277.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B5</text>
+<rect x="632.0" y="266.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="653.0" y="277.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B6</text>
+<rect x="676.0" y="266.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="697.0" y="277.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">pad</text>
+<rect x="412.0" y="284.0" width="42.0" height="16.0" rx="2" fill="#15803D" stroke="#15803D" stroke-width="0.8"/>
+<text x="433.0" y="295.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">B2</text>
+<rect x="456.0" y="284.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="477.0" y="295.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B3</text>
+<rect x="500.0" y="284.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="521.0" y="295.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B4</text>
+<rect x="544.0" y="284.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="565.0" y="295.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B5</text>
+<rect x="588.0" y="284.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="609.0" y="295.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B6</text>
+<rect x="632.0" y="284.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="653.0" y="295.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B7</text>
+<rect x="676.0" y="284.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="697.0" y="295.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">pad</text>
+<rect x="412.0" y="302.0" width="42.0" height="16.0" rx="2" fill="#15803D" stroke="#15803D" stroke-width="0.8"/>
+<text x="433.0" y="313.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="bold" fill="#FFFFFF" text-anchor="middle">B3</text>
+<rect x="456.0" y="302.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="477.0" y="313.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B4</text>
+<rect x="500.0" y="302.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="521.0" y="313.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B5</text>
+<rect x="544.0" y="302.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="565.0" y="313.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B6</text>
+<rect x="588.0" y="302.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="609.0" y="313.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B7</text>
+<rect x="632.0" y="302.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="653.0" y="313.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">B8</text>
+<rect x="676.0" y="302.0" width="42.0" height="16.0" rx="2" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="697.0" y="313.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">pad</text>
+<text x="567.0" y="340.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="bold" fill="#15803D" text-anchor="middle">Stride 33 === 1 (mod 32) -&gt; Col 0 hits Banks 0, 1, 2, ..., 31!</text>
+<text x="567.0" y="356.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="middle">Every thread in the warp reads a distinct bank in parallel.</text>
+<text x="567.0" y="374.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" fill="#0F766E" text-anchor="middle">Cost: 1 extra float/row (+3% SRAM) for up to 32x speedup.</text>
+</svg>

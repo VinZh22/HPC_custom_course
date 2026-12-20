@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" width="760" height="345">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="760" height="345" fill="#FFFFFF"/>
+<rect x="12.0" y="10.0" width="736.0" height="160.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="29.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#B91C1C" text-anchor="start">A. Unfused PyTorch / CUDA Sequence: Bias -&gt; GELU -&gt; LayerNorm (6 HBM3e Tensor Passes)</text>
+<rect x="24.0" y="130.0" width="712.0" height="28.0" rx="4" fill="#1B365D" stroke="#102340" stroke-width="1.0"/>
+<text x="380.0" y="148.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" fill="#FCA5A5" text-anchor="middle">HBM3e Global Memory (4.8 TB/s):  3x Reads + 3x Writes = 6 * B*S*D * sizeof(T) bytes moved!</text>
+<rect x="74.0" y="42.0" width="166.0" height="52.0" rx="5" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.2"/>
+<text x="157.0" y="58.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="bold" fill="#B91C1C" text-anchor="middle">Kernel 1: Add Bias</text>
+<text x="157.0" y="72.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.8" font-weight="normal" fill="#102340" text-anchor="middle">y = x + b</text>
+<text x="157.0" y="86.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">R: x, b | W: y</text>
+<line x1="122.0" y1="130.0" x2="122.0" y2="96.0" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<text x="106.0" y="117.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#2563EB" text-anchor="end">Read</text>
+<line x1="192.0" y1="94.0" x2="192.0" y2="128.0" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+<text x="204.0" y="117.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#B91C1C" text-anchor="start">Write</text>
+<rect x="304.0" y="42.0" width="166.0" height="52.0" rx="5" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.2"/>
+<text x="387.0" y="58.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="bold" fill="#B91C1C" text-anchor="middle">Kernel 2: GELU</text>
+<text x="387.0" y="72.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.8" font-weight="normal" fill="#102340" text-anchor="middle">z = gelu(y)</text>
+<text x="387.0" y="86.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">R: y | W: z</text>
+<line x1="352.0" y1="130.0" x2="352.0" y2="96.0" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<text x="336.0" y="117.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#2563EB" text-anchor="end">Read</text>
+<line x1="422.0" y1="94.0" x2="422.0" y2="128.0" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+<text x="434.0" y="117.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#B91C1C" text-anchor="start">Write</text>
+<rect x="534.0" y="42.0" width="166.0" height="52.0" rx="5" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.2"/>
+<text x="617.0" y="58.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="bold" fill="#B91C1C" text-anchor="middle">Kernel 3: LayerNorm</text>
+<text x="617.0" y="72.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.8" font-weight="normal" fill="#102340" text-anchor="middle">out = LN(z)</text>
+<text x="617.0" y="86.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.2" font-weight="normal" fill="#334155" text-anchor="middle">R: z, g, b | W: out</text>
+<line x1="582.0" y1="130.0" x2="582.0" y2="96.0" stroke="#2563EB" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<text x="566.0" y="117.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#2563EB" text-anchor="end">Read</text>
+<line x1="652.0" y1="94.0" x2="652.0" y2="128.0" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+<text x="664.0" y="117.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#B91C1C" text-anchor="start">Write</text>
+<rect x="12.0" y="182.0" width="736.0" height="152.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="201.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#15803D" text-anchor="start">B. Fused Single-Pass Kernel (Labs 4 &amp; 5): 1 HBM Read + 1 HBM Write (3x Less Traffic!)</text>
+<rect x="96.0" y="212.0" width="568.0" height="66.0" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.4"/>
+<text x="380.0" y="227.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="bold" fill="#15803D" text-anchor="middle">Single Fused Kernel Resident in SM Registers &amp; Shared Memory (No Intermediate Materialization)</text>
+<rect x="114.0" y="234.0" width="152.0" height="36.0" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.0"/>
+<text x="190.0" y="249.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="bold" fill="#1B365D" text-anchor="middle">1. Load x + Bias</text>
+<text x="190.0" y="262.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="normal" fill="#0F766E" text-anchor="middle">reg = x[i] + b[i]</text>
+<line x1="266.0" y1="252.0" x2="294.0" y2="252.0" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+<rect x="296.0" y="234.0" width="152.0" height="36.0" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.0"/>
+<text x="372.0" y="249.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="bold" fill="#1B365D" text-anchor="middle">2. GELU in Regs</text>
+<text x="372.0" y="262.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="normal" fill="#0F766E" text-anchor="middle">reg = gelu(reg)</text>
+<line x1="448.0" y1="252.0" x2="476.0" y2="252.0" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+<rect x="478.0" y="234.0" width="152.0" height="36.0" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.0"/>
+<text x="554.0" y="249.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="bold" fill="#1B365D" text-anchor="middle">3. Warp/Block LN</text>
+<text x="554.0" y="262.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="normal" fill="#0F766E" text-anchor="middle">out[i] = norm(reg)</text>
+<rect x="24.0" y="298.0" width="712.0" height="26.0" rx="4" fill="#1B365D" stroke="#102340" stroke-width="1.0"/>
+<text x="380.0" y="315.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.3" font-weight="bold" fill="#86EFAC" text-anchor="middle">HBM3e Global Memory:  1x Read (x) + 1x Write (out) = 2 * B*S*D * sizeof(T) bytes (3x Bandwidth Reduction!)</text>
+<line x1="180.0" y1="298.0" x2="180.0" y2="280.0" stroke="#2563EB" stroke-width="2.0" marker-end="url(#arrow-blue)"/>
+<text x="170.0" y="292.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" fill="#2563EB" text-anchor="end">1x Read x</text>
+<line x1="580.0" y1="278.0" x2="580.0" y2="296.0" stroke="#15803D" stroke-width="2.0" marker-end="url(#arrow-teal)"/>
+<text x="590.0" y="292.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" fill="#15803D" text-anchor="start">1x Write out</text>
+</svg>

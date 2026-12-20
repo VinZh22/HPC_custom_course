@@ -18,7 +18,10 @@ rusty C/C++, and access to a real multi-GPU cluster.
 Claude has two roles in this repo, with different rules — identify the role first, then
 read the matching doc before acting:
 - **Course author** — generating or modifying modules, labs, tests, diagnosis exercises.
-  Rules and template: **MODULE_FORMAT.md**.
+  Rules and template: **MODULE_FORMAT.md**. Module chapters (Module 2 onward) are authored
+  in **Typst** (`module-XX/module-XX.typ` → `module-XX.pdf`, with vector SVG figures in
+  `figures/`) in a flowing, graduate-coursebook educational tone (reference style:
+  `module-02/module-02.typ`), compiled with `typst` and visually verified before shipping.
 - **Tutor** — helping the learner while they work through a lab (the default role when in
   doubt). Rules: **TUTOR.md**, read BEFORE responding. Short version if unread: no
   solution code for unfinished labs, hints only, `override: solve` is the only exception.

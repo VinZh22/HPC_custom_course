@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748B" stroke-width="1" stroke-opacity="0.28"/>
+    </pattern>
+    
+  </defs>
+  <rect x="0" y="0" width="760" height="355" fill="#FFFFFF"/>
+<rect x="12.0" y="10.0" width="444.0" height="335.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">A. Per-Core SIMD Width: Intel Xeon Platinum 8558 (AVX-512)</text>
+<text x="24.0" y="44.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="start">Threads multiply SIMD — forfeiting vectorization loses ~8x on every core</text>
+<text x="24.0" y="70.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="start">Scalar (-fno-tree-vectorize): 1 fp64 lane used (~10.1 GFLOP/s/core)</text>
+<rect x="24.0" y="78.0" width="50.5" height="26.0" rx="2" fill="#B91C1C" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="49.2" y="95.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">a[k]</text>
+<rect x="76.5" y="78.0" width="50.5" height="26.0" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<text x="101.8" y="95.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="middle">idle</text>
+<rect x="129.0" y="78.0" width="50.5" height="26.0" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<text x="154.2" y="95.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="middle">idle</text>
+<rect x="181.5" y="78.0" width="50.5" height="26.0" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<text x="206.8" y="95.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="middle">idle</text>
+<rect x="234.0" y="78.0" width="50.5" height="26.0" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<text x="259.2" y="95.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="middle">idle</text>
+<rect x="286.5" y="78.0" width="50.5" height="26.0" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<text x="311.8" y="95.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="middle">idle</text>
+<rect x="339.0" y="78.0" width="50.5" height="26.0" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<text x="364.2" y="95.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="middle">idle</text>
+<rect x="391.5" y="78.0" width="50.5" height="26.0" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<text x="416.8" y="95.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="middle">idle</text>
+<text x="234.0" y="118.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#B91C1C" text-anchor="middle">7 of 8 vector lanes dark (87.5% of FMA silicon wasted per core)</text>
+<text x="24.0" y="144.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="start">Vectorized AVX-512 (zmm0..zmm31): 8 fp64 lanes x 2 FMA ports (~121 GFLOP/s)</text>
+<rect x="24.0" y="152.0" width="50.5" height="24.0" rx="2" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.9"/>
+<text x="49.2" y="167.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">f64[0]</text>
+<rect x="76.5" y="152.0" width="50.5" height="24.0" rx="2" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.9"/>
+<text x="101.8" y="167.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">f64[1]</text>
+<rect x="129.0" y="152.0" width="50.5" height="24.0" rx="2" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.9"/>
+<text x="154.2" y="167.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">f64[2]</text>
+<rect x="181.5" y="152.0" width="50.5" height="24.0" rx="2" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.9"/>
+<text x="206.8" y="167.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">f64[3]</text>
+<rect x="234.0" y="152.0" width="50.5" height="24.0" rx="2" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.9"/>
+<text x="259.2" y="167.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">f64[4]</text>
+<rect x="286.5" y="152.0" width="50.5" height="24.0" rx="2" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.9"/>
+<text x="311.8" y="167.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">f64[5]</text>
+<rect x="339.0" y="152.0" width="50.5" height="24.0" rx="2" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.9"/>
+<text x="364.2" y="167.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">f64[6]</text>
+<rect x="391.5" y="152.0" width="50.5" height="24.0" rx="2" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.9"/>
+<text x="416.8" y="167.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">f64[7]</text>
+<rect x="24.0" y="186.0" width="50.5" height="24.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+<text x="49.2" y="201.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">f64[0]</text>
+<rect x="76.5" y="186.0" width="50.5" height="24.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+<text x="101.8" y="201.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">f64[1]</text>
+<rect x="129.0" y="186.0" width="50.5" height="24.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+<text x="154.2" y="201.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">f64[2]</text>
+<rect x="181.5" y="186.0" width="50.5" height="24.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+<text x="206.8" y="201.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">f64[3]</text>
+<rect x="234.0" y="186.0" width="50.5" height="24.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+<text x="259.2" y="201.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">f64[4]</text>
+<rect x="286.5" y="186.0" width="50.5" height="24.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+<text x="311.8" y="201.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">f64[5]</text>
+<rect x="339.0" y="186.0" width="50.5" height="24.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+<text x="364.2" y="201.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">f64[6]</text>
+<rect x="391.5" y="186.0" width="50.5" height="24.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+<text x="416.8" y="201.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">f64[7]</text>
+<rect x="24.0" y="220.0" width="50.5" height="24.0" rx="2" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="49.2" y="235.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">f64[0]</text>
+<rect x="76.5" y="220.0" width="50.5" height="24.0" rx="2" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="101.8" y="235.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">f64[1]</text>
+<rect x="129.0" y="220.0" width="50.5" height="24.0" rx="2" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="154.2" y="235.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">f64[2]</text>
+<rect x="181.5" y="220.0" width="50.5" height="24.0" rx="2" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="206.8" y="235.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">f64[3]</text>
+<rect x="234.0" y="220.0" width="50.5" height="24.0" rx="2" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="259.2" y="235.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">f64[4]</text>
+<rect x="286.5" y="220.0" width="50.5" height="24.0" rx="2" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="311.8" y="235.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">f64[5]</text>
+<rect x="339.0" y="220.0" width="50.5" height="24.0" rx="2" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="364.2" y="235.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">f64[6]</text>
+<rect x="391.5" y="220.0" width="50.5" height="24.0" rx="2" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="416.8" y="235.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">f64[7]</text>
+<line x1="128.0" y1="246.0" x2="128.0" y2="266.0" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+<rect x="32.0" y="270.0" width="192.0" height="34.0" rx="4" fill="#0F766E" stroke="#102340" stroke-width="1.0"/>
+<text x="128.0" y="285.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">FMA Port 0 (16 FLOPs/cyc)</text>
+<text x="128.0" y="297.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="normal" font-style="normal" fill="#E6F4F1" text-anchor="middle">vfmadd231pd zmm, zmm, zmm</text>
+<line x1="338.0" y1="246.0" x2="338.0" y2="266.0" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+<rect x="242.0" y="270.0" width="192.0" height="34.0" rx="4" fill="#0F766E" stroke="#102340" stroke-width="1.0"/>
+<text x="338.0" y="285.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">FMA Port 1 (16 FLOPs/cyc)</text>
+<text x="338.0" y="297.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.4" font-weight="normal" font-style="normal" fill="#E6F4F1" text-anchor="middle">vfmadd231pd zmm, zmm, zmm</text>
+<text x="234.0" y="326.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">Peak = 8 lanes x 2 FLOPs/FMA x 2 ports = 32 fp64 FLOPs/cycle/core</text>
+<text x="234.0" y="338.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Latency ~4 cycles -&gt; need &gt;= 8 independent zmm accumulators (Little's Law)</text>
+<rect x="468.0" y="10.0" width="280.0" height="335.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="480.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">B. Auto-Vectorization Blockers</text>
+<text x="480.0" y="44.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8.4" font-weight="normal" font-style="normal" fill="#0F766E" text-anchor="start">Inspect with -fopt-info-vec-missed</text>
+<rect x="480.0" y="56.0" width="256.0" height="60.0" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<rect x="480.0" y="56.0" width="5.0" height="60.0" rx="1" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+<text x="494.0" y="72.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="start">1. Pointer Aliasing</text>
+<text x="494.0" y="88.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Compiler cannot prove C != A or B.</text>
+<text x="494.0" y="104.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Fix: qualify params with restrict.</text>
+<rect x="480.0" y="125.0" width="256.0" height="60.0" rx="4" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.1"/>
+<rect x="480.0" y="125.0" width="5.0" height="60.0" rx="1" fill="#B91C1C" stroke="#B91C1C" stroke-width="0"/>
+<text x="494.0" y="141.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="start">2. Non-Unit Inner Stride</text>
+<text x="494.0" y="157.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Column-walk needs costly gather ops.</text>
+<text x="494.0" y="173.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Fix: reorder loops (i-k-j) -&gt; stride-1.</text>
+<rect x="480.0" y="194.0" width="256.0" height="60.0" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<rect x="480.0" y="194.0" width="5.0" height="60.0" rx="1" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="494.0" y="210.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="start">3. FP Reductions</text>
+<text x="494.0" y="226.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">SIMD reassociates a + b + c (IEEE-754).</text>
+<text x="494.0" y="242.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Fix: #pragma omp simd reduction(+:s).</text>
+<rect x="480.0" y="263.0" width="256.0" height="60.0" rx="4" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.1"/>
+<rect x="480.0" y="263.0" width="5.0" height="60.0" rx="1" fill="#6D28D9" stroke="#6D28D9" stroke-width="0"/>
+<text x="494.0" y="279.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#6D28D9" text-anchor="start">4. Data-Dependent Branches</text>
+<text x="494.0" y="295.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Branch inside hot loop blocks packing.</text>
+<text x="494.0" y="311.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Fix: branchless select / mask / hoist.</text>
+</svg>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" width="760" height="355">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748B" stroke-width="1" stroke-opacity="0.28"/>
+    </pattern>
+    
+  </defs>
+  <rect x="0" y="0" width="760" height="355" fill="#FFFFFF"/>
+<rect x="12.0" y="10.0" width="424.0" height="335.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">A. gdb Batch Stack Sampling (16 Threads x 5 SIGINT = 80 Samples)</text>
+<text x="24.0" y="44.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="start">Map where threads sit right now -&gt; convict the exact scaling suspect</text>
+<rect x="24.0" y="54.0" width="10.0" height="10.0" rx="2" fill="#15803D" stroke="none" stroke-width="0"/>
+<text x="38.0" y="62.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">User kernel</text>
+<rect x="124.0" y="54.0" width="10.0" height="10.0" rx="2" fill="#B91C1C" stroke="none" stroke-width="0"/>
+<text x="138.0" y="62.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">GOMP_critical / lock</text>
+<rect x="224.0" y="54.0" width="10.0" height="10.0" rx="2" fill="#B45309" stroke="none" stroke-width="0"/>
+<text x="238.0" y="62.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Barrier (libgomp ??)</text>
+<rect x="336.0" y="54.0" width="10.0" height="10.0" rx="2" fill="#6D28D9" stroke="none" stroke-width="0"/>
+<text x="350.0" y="62.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">gomp_iter_dynamic</text>
+<text x="24.0" y="90.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">1. Healthy Parallel Compute</text>
+<rect x="24.0" y="96.0" width="378.1" height="22.0" rx="2" fill="#15803D" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="213.0" y="110.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">76</text>
+<rect x="402.1" y="96.0" width="5.0" height="22.0" rx="2" fill="#B91C1C" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="407.1" y="96.0" width="10.0" height="22.0" rx="2" fill="#B45309" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="417.0" y="96.0" width="5.0" height="22.0" rx="2" fill="#6D28D9" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="24.0" y="130.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">95% in kernel -&gt; cores making progress</text>
+<text x="24.0" y="154.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">2. Contended Lock (Suspect 2)</text>
+<rect x="24.0" y="160.0" width="29.8" height="22.0" rx="2" fill="#15803D" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="38.9" y="174.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="53.8" y="160.0" width="363.2" height="22.0" rx="2" fill="#B91C1C" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="235.4" y="174.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">73</text>
+<rect x="417.0" y="160.0" width="5.0" height="22.0" rx="2" fill="#B45309" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="24.0" y="194.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">100% CPU in htop, but 91% spinning in GOMP_critical!</text>
+<text x="24.0" y="218.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">3. Load Imbalance (Suspect 4)</text>
+<rect x="24.0" y="224.0" width="69.6" height="22.0" rx="2" fill="#15803D" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="58.8" y="238.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">14</text>
+<rect x="93.6" y="224.0" width="323.4" height="22.0" rx="2" fill="#B45309" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="255.3" y="238.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">65</text>
+<rect x="417.0" y="224.0" width="5.0" height="22.0" rx="2" fill="#6D28D9" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="24.0" y="258.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Straggler computing while 81% idle at loop barrier</text>
+<text x="24.0" y="282.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">4. Tiny Dynamic Chunks</text>
+<rect x="24.0" y="288.0" width="119.4" height="22.0" rx="2" fill="#15803D" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="83.7" y="302.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">24</text>
+<rect x="143.4" y="288.0" width="19.9" height="22.0" rx="2" fill="#B45309" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="163.3" y="288.0" width="258.7" height="22.0" rx="2" fill="#6D28D9" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="292.6" y="302.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">52</text>
+<text x="24.0" y="322.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">65% inside gomp_iter_dynamic_next -&gt; raise chunk</text>
+<rect x="448.0" y="10.0" width="300.0" height="335.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="460.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">B. Wait-Policy Flip (Measured on VM)</text>
+<text x="460.0" y="44.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="start">Separates spinning from real work (zero tools)</text>
+<rect x="460.0" y="58.0" width="276.0" height="104.0" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="470.0" y="73.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Default (OMP_WAIT_POLICY=active)</text>
+<text x="496.0" y="92.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">real</text>
+<rect x="502.0" y="82.0" width="184.0" height="13.0" rx="2" fill="#F1F5F9" stroke="none" stroke-width="0"/>
+<rect x="502.0" y="82.0" width="13.7" height="13.0" rx="2" fill="#1B365D" stroke="none" stroke-width="0"/>
+<text x="520.7" y="92.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">10.4s</text>
+<text x="496.0" y="112.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">user</text>
+<rect x="502.0" y="102.0" width="184.0" height="13.0" rx="2" fill="#F1F5F9" stroke="none" stroke-width="0"/>
+<rect x="502.0" y="102.0" width="173.5" height="13.0" rx="2" fill="#B91C1C" stroke="none" stroke-width="0"/>
+<text x="680.5" y="112.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="start">132.0s</text>
+<text x="496.0" y="132.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">sys</text>
+<rect x="502.0" y="122.0" width="184.0" height="13.0" rx="2" fill="#F1F5F9" stroke="none" stroke-width="0"/>
+<rect x="502.0" y="122.0" width="3.0" height="13.0" rx="2" fill="#B45309" stroke="none" stroke-width="0"/>
+<text x="510.0" y="132.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="start">0.6s</text>
+<text x="470.0" y="154.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="start">user ~ 13x real -&gt; looks busy, actually spinning!</text>
+<rect x="460.0" y="174.0" width="276.0" height="104.0" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="470.0" y="189.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">OMP_WAIT_POLICY=passive</text>
+<text x="496.0" y="208.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">real</text>
+<rect x="502.0" y="198.0" width="184.0" height="13.0" rx="2" fill="#F1F5F9" stroke="none" stroke-width="0"/>
+<rect x="502.0" y="198.0" width="3.8" height="13.0" rx="2" fill="#15803D" stroke="none" stroke-width="0"/>
+<text x="510.8" y="208.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#15803D" text-anchor="start">2.9s</text>
+<text x="496.0" y="228.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">user</text>
+<rect x="502.0" y="218.0" width="184.0" height="13.0" rx="2" fill="#F1F5F9" stroke="none" stroke-width="0"/>
+<rect x="502.0" y="218.0" width="3.0" height="13.0" rx="2" fill="#0F766E" stroke="none" stroke-width="0"/>
+<text x="510.0" y="228.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="start">2.3s</text>
+<text x="496.0" y="248.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">sys</text>
+<rect x="502.0" y="238.0" width="184.0" height="13.0" rx="2" fill="#F1F5F9" stroke="none" stroke-width="0"/>
+<rect x="502.0" y="238.0" width="55.2" height="13.0" rx="2" fill="#B45309" stroke="none" stroke-width="0"/>
+<text x="562.2" y="248.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="start">42.0s</text>
+<text x="470.0" y="270.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#15803D" text-anchor="start">user collapses 57x; sys jumps (futex); 3.6x faster!</text>
+<rect x="460.0" y="294.0" width="276.0" height="42.0" rx="4" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.9"/>
+<text x="470.0" y="310.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Rule of thumb:</text>
+<text x="470.0" y="323.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Healthy code keeps user ~ T * real under BOTH</text>
+<text x="470.0" y="333.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">policies; passive collapse convicts spin-waiting.</text>
+</svg>

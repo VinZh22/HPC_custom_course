@@ -35,6 +35,30 @@ session instead of asking for context, and updates it whenever a lab or module c
 lab (from its README.md) and a one-line Notes field. No narrative — details live in the
 module's lab-notebook.md and report.md files. Labs are checked ✅ only with evidence. -->
 
+## Module 03 — GPU Architecture & CUDA Programming
+
+- [ ] Lab 1 — vector add & HBM3e floor (`labs/lab1_vecadd`): tests green + bench PASS
+  + results.md
+- [ ] Lab 2 — SGEMM ladder vs cuBLAS + H200 roofline (`labs/lab2_matmul`): tests green
+  + bench PASS + results.md (`roofline_m3.png` + `measurements.json` committed)
+- [ ] Lab 3 — warp-shuffled Softmax & LayerNorm (`labs/lab3_softmax_layernorm`): tests
+  green + bench PASS + results.md
+- [ ] Lab 4 — fused Bias + GELU + LayerNorm CUDA, Tier 2 (`labs/lab4_fused_cuda`):
+  tests green + bench PASS + results.md
+- [ ] Lab 5 — fused Bias + GELU + LayerNorm Triton (`labs/lab5_fused_triton`): tests
+  green + bench PASS + results.md
+- [ ] Lab 6 — Nsight Systems + PyTorch profiler (`labs/lab6_nsys_profile`): tests green
+  + bench PASS + results.md (`profile_summary.json` committed)
+- [ ] Diagnose — `transpose_slow`: findings.md (two root causes, evidence per §3.8
+  toolkit) + tests stay green + bench PASS
+- [ ] Self-check MCQs answered (Appendix of `module-03/module-03.pdf`)
+
+Notes: scaffolded 2026-12-20 under the Typst coursebook format (`module-03.typ` →
+`module-03.pdf` + 9 vector SVG figures in `figures/`). Calibrated to NVIDIA H200 SXM
+(`sm_90`, 132 SMs, 4.8 TB/s HBM3e, 67 TFLOP/s FP32, 989 TFLOP/s BF16 dense); `ncu`
+blocked by container `ERR_NVGPUCTRPERM`, substituted with `nsys` + `ptxas -v` +
+`cudaEvent` + `compute-sanitizer`.
+
 ## Module 02 — CPU Parallelism: Threads, SIMD, OpenMP
 
 - [ ] Lab 1 — OpenMP matmul + Amdahl (`labs/lab1_omp_matmul`): tests green + bench PASS

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" width="760" height="345">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="760" height="345" fill="#FFFFFF"/>
+<rect x="12.0" y="10.0" width="446.0" height="325.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1B365D" text-anchor="start">A. Register-to-Register Warp Reduction (__shfl_down_sync)</text>
+<text x="24.0" y="44.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="normal" fill="#64748B" text-anchor="start">32 lanes reduced in log2(32) = 5 instructions, zero shared memory</text>
+<text x="22.0" y="82.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="bold" fill="#1B365D" text-anchor="start">Init</text>
+<rect x="76.0" y="68.0" width="34.0" height="22.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.0"/>
+<text x="93.0" y="82.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#2563EB" text-anchor="middle">L0</text>
+<rect x="122.0" y="68.0" width="34.0" height="22.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.0"/>
+<text x="139.0" y="82.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#2563EB" text-anchor="middle">L1</text>
+<rect x="168.0" y="68.0" width="34.0" height="22.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.0"/>
+<text x="185.0" y="82.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#2563EB" text-anchor="middle">L2</text>
+<rect x="214.0" y="68.0" width="34.0" height="22.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.0"/>
+<text x="231.0" y="82.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#2563EB" text-anchor="middle">L3</text>
+<rect x="260.0" y="68.0" width="34.0" height="22.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.0"/>
+<text x="277.0" y="82.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#2563EB" text-anchor="middle">L4</text>
+<rect x="306.0" y="68.0" width="34.0" height="22.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.0"/>
+<text x="323.0" y="82.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#2563EB" text-anchor="middle">L5</text>
+<rect x="352.0" y="68.0" width="34.0" height="22.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.0"/>
+<text x="369.0" y="82.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#2563EB" text-anchor="middle">L6</text>
+<rect x="398.0" y="68.0" width="34.0" height="22.0" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.0"/>
+<text x="415.0" y="82.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#2563EB" text-anchor="middle">L7</text>
+<text x="22.0" y="146.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="bold" fill="#0F766E" text-anchor="start">offset=4</text>
+<rect x="76.0" y="132.0" width="34.0" height="22.0" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.0"/>
+<text x="93.0" y="146.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#0F766E" text-anchor="middle">p0</text>
+<rect x="122.0" y="132.0" width="34.0" height="22.0" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.0"/>
+<text x="139.0" y="146.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#0F766E" text-anchor="middle">p1</text>
+<rect x="168.0" y="132.0" width="34.0" height="22.0" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.0"/>
+<text x="185.0" y="146.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#0F766E" text-anchor="middle">p2</text>
+<rect x="214.0" y="132.0" width="34.0" height="22.0" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.0"/>
+<text x="231.0" y="146.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#0F766E" text-anchor="middle">p3</text>
+<rect x="260.0" y="132.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="277.0" y="146.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="306.0" y="132.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="323.0" y="146.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="352.0" y="132.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="369.0" y="146.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="398.0" y="132.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="415.0" y="146.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<line x1="277.0" y1="91.0" x2="93.0" y2="130.0" stroke="#0F766E" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<line x1="93.0" y1="91.0" x2="93.0" y2="130.0" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2"/>
+<line x1="323.0" y1="91.0" x2="139.0" y2="130.0" stroke="#0F766E" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<line x1="139.0" y1="91.0" x2="139.0" y2="130.0" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2"/>
+<line x1="369.0" y1="91.0" x2="185.0" y2="130.0" stroke="#0F766E" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<line x1="185.0" y1="91.0" x2="185.0" y2="130.0" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2"/>
+<line x1="415.0" y1="91.0" x2="231.0" y2="130.0" stroke="#0F766E" stroke-width="1.2" marker-end="url(#arrow-teal)"/>
+<line x1="231.0" y1="91.0" x2="231.0" y2="130.0" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2"/>
+<text x="22.0" y="210.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="bold" fill="#15803D" text-anchor="start">offset=2</text>
+<rect x="76.0" y="196.0" width="34.0" height="22.0" rx="3" fill="#DCFCE7" stroke="#15803D" stroke-width="1.0"/>
+<text x="93.0" y="210.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#15803D" text-anchor="middle">p0</text>
+<rect x="122.0" y="196.0" width="34.0" height="22.0" rx="3" fill="#DCFCE7" stroke="#15803D" stroke-width="1.0"/>
+<text x="139.0" y="210.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#15803D" text-anchor="middle">p1</text>
+<rect x="168.0" y="196.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="185.0" y="210.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="214.0" y="196.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="231.0" y="210.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="260.0" y="196.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="277.0" y="210.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="306.0" y="196.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="323.0" y="210.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="352.0" y="196.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="369.0" y="210.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="398.0" y="196.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="415.0" y="210.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<line x1="185.0" y1="155.0" x2="93.0" y2="194.0" stroke="#15803D" stroke-width="1.2" marker-end="url(#arrow-amber)"/>
+<line x1="93.0" y1="155.0" x2="93.0" y2="194.0" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2"/>
+<line x1="231.0" y1="155.0" x2="139.0" y2="194.0" stroke="#15803D" stroke-width="1.2" marker-end="url(#arrow-amber)"/>
+<line x1="139.0" y1="155.0" x2="139.0" y2="194.0" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2"/>
+<text x="22.0" y="274.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="bold" fill="#B45309" text-anchor="start">offset=1</text>
+<rect x="76.0" y="260.0" width="34.0" height="22.0" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.0"/>
+<text x="93.0" y="274.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="bold" fill="#B45309" text-anchor="middle">sum</text>
+<rect x="122.0" y="260.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="139.0" y="274.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="168.0" y="260.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="185.0" y="274.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="214.0" y="260.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="231.0" y="274.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="260.0" y="260.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="277.0" y="274.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="306.0" y="260.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="323.0" y="274.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="352.0" y="260.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="369.0" y="274.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<rect x="398.0" y="260.0" width="34.0" height="22.0" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>
+<text x="415.0" y="274.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.5" font-weight="normal" fill="#64748B" text-anchor="middle">-</text>
+<line x1="139.0" y1="219.0" x2="93.0" y2="258.0" stroke="#B45309" stroke-width="1.2" marker-end="url(#arrow-amber)"/>
+<line x1="93.0" y1="219.0" x2="93.0" y2="258.0" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2"/>
+<rect x="24.0" y="294.0" width="422.0" height="30.0" rx="4" fill="#1B365D" stroke="#102340" stroke-width="0.9"/>
+<text x="235.0" y="312.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.6" font-weight="normal" fill="#FDE68A" text-anchor="middle">for (int off = 16; off &gt; 0; off &gt;&gt;= 1) val += __shfl_down_sync(0xffffffff, val, off);</text>
+<rect x="470.0" y="10.0" width="278.0" height="325.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="482.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1B365D" text-anchor="start">B. Two-Level Block Reduction (Lab 3)</text>
+<text x="482.0" y="44.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="normal" fill="#64748B" text-anchor="start">1 block = 1 transformer row (e.g. D=4096)</text>
+<rect x="482.0" y="58.0" width="254.0" height="54.0" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<rect x="482.0" y="58.0" width="5.0" height="54.0" rx="1" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="495.0" y="73.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" fill="#2563EB" text-anchor="start">Stage 1: Thread-Local Stride Loop</text>
+<text x="495.0" y="88.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" fill="#334155" text-anchor="start">Each of 256 threads accumulates D/256</text>
+<text x="495.0" y="101.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" fill="#334155" text-anchor="start">elements in registers (max, sum, or Welford).</text>
+<line x1="609.0" y1="112.0" x2="609.0" y2="122.0" stroke="#1B365D" stroke-width="1.2" marker-end="url(#arrow-navy)"/>
+<rect x="482.0" y="124.0" width="254.0" height="54.0" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.1"/>
+<rect x="482.0" y="124.0" width="5.0" height="54.0" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+<text x="495.0" y="139.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" fill="#0F766E" text-anchor="start">Stage 2: Intra-Warp Shuffle (8 warps)</text>
+<text x="495.0" y="154.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" fill="#334155" text-anchor="start">Each warp reduces 32 regs -&gt; lane 0 in 5</text>
+<text x="495.0" y="167.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" fill="#334155" text-anchor="start">register instructions; writes 1 float to smem[8].</text>
+<line x1="609.0" y1="178.0" x2="609.0" y2="188.0" stroke="#1B365D" stroke-width="1.2" marker-end="url(#arrow-navy)"/>
+<rect x="482.0" y="190.0" width="254.0" height="54.0" rx="4" fill="#FFFFFF" stroke="#15803D" stroke-width="1.1"/>
+<rect x="482.0" y="190.0" width="5.0" height="54.0" rx="1" fill="#15803D" stroke="#15803D" stroke-width="0"/>
+<text x="495.0" y="205.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" fill="#15803D" text-anchor="start">Stage 3: __syncthreads() + Warp 0</text>
+<text x="495.0" y="220.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" fill="#334155" text-anchor="start">Warp 0 loads the 8 warp partials from smem</text>
+<text x="495.0" y="233.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" fill="#334155" text-anchor="start">and runs one final __shfl_down_sync -&gt; smem[0].</text>
+<line x1="609.0" y1="244.0" x2="609.0" y2="254.0" stroke="#1B365D" stroke-width="1.2" marker-end="url(#arrow-navy)"/>
+<rect x="482.0" y="256.0" width="254.0" height="54.0" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
+<rect x="482.0" y="256.0" width="5.0" height="54.0" rx="1" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+<text x="495.0" y="271.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" fill="#B45309" text-anchor="start">Stage 4: Broadcast &amp; Normalize</text>
+<text x="495.0" y="286.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" fill="#334155" text-anchor="start">__syncthreads(); all 256 threads read row</text>
+<text x="495.0" y="299.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" fill="#334155" text-anchor="start">max/sum (or mean/rstd) and write output row.</text>
+</svg>

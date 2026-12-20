@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" width="760" height="345">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch-amber" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B45309" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="760" height="345" fill="#FFFFFF"/>
+<rect x="12.0" y="10.0" width="736.0" height="174.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="29.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1B365D" text-anchor="start">A. Reading an Nsight Systems (nsys) Timeline: Finding GPU Idle Bubbles (Lab 6)</text>
+<text x="88.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" fill="#1B365D" text-anchor="end">CPU API</text>
+<rect x="96.0" y="48.0" width="636.0" height="22.0" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+<rect x="96.0" y="50.0" width="44.0" height="18.0" rx="2" fill="#2563EB" stroke="#FFFFFF" stroke-width="0.5"/>
+<text x="118.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" fill="#FFFFFF" text-anchor="middle">launch</text>
+<rect x="144.0" y="50.0" width="44.0" height="18.0" rx="2" fill="#2563EB" stroke="#FFFFFF" stroke-width="0.5"/>
+<text x="166.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" fill="#FFFFFF" text-anchor="middle">launch</text>
+<rect x="192.0" y="50.0" width="44.0" height="18.0" rx="2" fill="#2563EB" stroke="#FFFFFF" stroke-width="0.5"/>
+<text x="214.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" fill="#FFFFFF" text-anchor="middle">launch</text>
+<rect x="256.0" y="50.0" width="96.0" height="18.0" rx="2" fill="#B91C1C" stroke="#FFFFFF" stroke-width="0.5"/>
+<text x="304.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" fill="#FFFFFF" text-anchor="middle">cudaStreamSync!</text>
+<rect x="360.0" y="50.0" width="48.0" height="18.0" rx="2" fill="#2563EB" stroke="#FFFFFF" stroke-width="0.5"/>
+<text x="384.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PyTorch</text>
+<rect x="412.0" y="50.0" width="44.0" height="18.0" rx="2" fill="#2563EB" stroke="#FFFFFF" stroke-width="0.5"/>
+<text x="434.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" fill="#FFFFFF" text-anchor="middle">launch</text>
+<rect x="460.0" y="50.0" width="44.0" height="18.0" rx="2" fill="#2563EB" stroke="#FFFFFF" stroke-width="0.5"/>
+<text x="482.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" fill="#FFFFFF" text-anchor="middle">launch</text>
+<rect x="516.0" y="50.0" width="178.0" height="18.0" rx="2" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.5"/>
+<text x="605.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" fill="#FFFFFF" text-anchor="middle">CPU prepping next step (overlapped)</text>
+<text x="88.0" y="108.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" fill="#0F766E" text-anchor="end">GPU SMs</text>
+<rect x="96.0" y="94.0" width="636.0" height="26.0" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+<rect x="256.0" y="96.0" width="134.0" height="22.0" rx="2" fill="url(#hatch-red)" stroke="#B91C1C" stroke-width="0.9"/>
+<text x="323.0" y="110.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="bold" fill="#B91C1C" text-anchor="middle">GPU IDLE BUBBLE</text>
+<rect x="112.0" y="96.0" width="62.0" height="22.0" rx="2" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.6"/>
+<text x="143.0" y="110.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GEMM (TC)</text>
+<rect x="178.0" y="96.0" width="22.0" height="22.0" rx="2" fill="#B45309" stroke="#FFFFFF" stroke-width="0.6"/>
+<text x="189.0" y="110.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Bias</text>
+<rect x="204.0" y="96.0" width="22.0" height="22.0" rx="2" fill="#B45309" stroke="#FFFFFF" stroke-width="0.6"/>
+<text x="215.0" y="110.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GELU</text>
+<rect x="230.0" y="96.0" width="24.0" height="22.0" rx="2" fill="#B45309" stroke="#FFFFFF" stroke-width="0.6"/>
+<text x="242.0" y="110.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#FFFFFF" text-anchor="middle">LN</text>
+<rect x="392.0" y="96.0" width="98.0" height="22.0" rx="2" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.6"/>
+<text x="441.0" y="110.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Attn / GEMM</text>
+<rect x="494.0" y="96.0" width="36.0" height="22.0" rx="2" fill="#15803D" stroke="#FFFFFF" stroke-width="0.6"/>
+<text x="512.0" y="110.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Fused</text>
+<rect x="534.0" y="96.0" width="128.0" height="22.0" rx="2" fill="#0F766E" stroke="#FFFFFF" stroke-width="0.6"/>
+<text x="598.0" y="110.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.1" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Backward GEMMs (dense)</text>
+<text x="178.0" y="138.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" fill="#B45309" text-anchor="middle">3 tiny unfused ops -&gt; fuse</text>
+<text x="348.0" y="138.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" fill="#B91C1C" text-anchor="middle">Host sync (.item() / print) stalls GPU!</text>
+<text x="611.0" y="138.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" fill="#15803D" text-anchor="middle">Healthy: CPU queues ahead; GPU runs back-to-back</text>
+<rect x="24.0" y="150.0" width="712.0" height="24.0" rx="3" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.8"/>
+<text x="380.0" y="165.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.9" font-weight="bold" fill="#1B365D" text-anchor="middle">nsys works natively on this container (nsys profile --stats=true); ncu is blocked by ERR_NVGPUCTRPERM.</text>
+<rect x="12.0" y="194.0" width="736.0" height="141.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="213.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1B365D" text-anchor="start">B. Complete GPU Profiling &amp; Verification Toolkit Available on This H200 Node</text>
+<rect x="24.0" y="224.0" width="171.0" height="100.0" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<rect x="24.0" y="224.0" width="171.0" height="22.0" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.8"/>
+<text x="109.5" y="238.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="bold" fill="#2563EB" text-anchor="middle">1. nsys + torch.profiler</text>
+<text x="32.0" y="264.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="bold" fill="#1B365D" text-anchor="start">Timeline &amp; top-kernel breakdown.</text>
+<text x="32.0" y="280.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="start">Finds launch gaps, sync stalls,</text>
+<text x="32.0" y="294.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="start">and dominant GPU kernels.</text>
+<rect x="204.0" y="224.0" width="171.0" height="100.0" rx="5" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.1"/>
+<rect x="204.0" y="224.0" width="171.0" height="22.0" rx="4" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.8"/>
+<text x="289.5" y="238.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="bold" fill="#0F766E" text-anchor="middle">2. nvcc --ptxas-options=-v</text>
+<text x="212.0" y="264.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="bold" fill="#1B365D" text-anchor="start">Compile-time resource audit.</text>
+<text x="212.0" y="280.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="start">Reports regs/thread, smem B,</text>
+<text x="212.0" y="294.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="start">and local-memory spills.</text>
+<rect x="384.0" y="224.0" width="171.0" height="100.0" rx="5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.1"/>
+<rect x="384.0" y="224.0" width="171.0" height="22.0" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="0.8"/>
+<text x="469.5" y="238.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="bold" fill="#15803D" text-anchor="middle">3. cudaEvent + Roofline</text>
+<text x="392.0" y="264.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="bold" fill="#1B365D" text-anchor="start">Exact kernel wall time (ms).</text>
+<text x="392.0" y="280.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="start">Compares GB/s vs 4.8 TB/s and</text>
+<text x="392.0" y="294.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="start">TFLOP/s vs 67/989 TFLOP/s.</text>
+<rect x="564.0" y="224.0" width="171.0" height="100.0" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.1"/>
+<rect x="564.0" y="224.0" width="171.0" height="22.0" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="649.5" y="238.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.1" font-weight="bold" fill="#B91C1C" text-anchor="middle">4. compute-sanitizer</text>
+<text x="572.0" y="264.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.7" font-weight="bold" fill="#1B365D" text-anchor="start">GPU Valgrind (--tool memcheck).</text>
+<text x="572.0" y="280.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="start">Catches OOB accesses, racecheck</text>
+<text x="572.0" y="294.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#334155" text-anchor="start">hazards, and uninit SRAM.</text>
+</svg>

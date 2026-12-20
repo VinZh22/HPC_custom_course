@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748B" stroke-width="1" stroke-opacity="0.28"/>
+    </pattern>
+    
+  </defs>
+  <rect x="0" y="0" width="760" height="420" fill="#FFFFFF"/>
+<rect x="12.0" y="10.0" width="736.0" height="178.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">A. OpenMP Fork-Join Execution Model &amp; Shared-Memory Visibility</text>
+<line x1="32.0" y1="92.0" x2="138.0" y2="92.0" stroke="#1B365D" stroke-width="2.6" marker-end="url(#arrow-navy)"/>
+<text x="85.0" y="78.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">Master thread</text>
+<text x="85.0" y="108.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="middle">Serial execution</text>
+<circle cx="148" cy="92" r="9" fill="#1B365D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="148.0" y="72.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">FORK</text>
+<text x="110.0" y="128.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8" font-weight="normal" font-style="normal" fill="#0F766E" text-anchor="middle">#pragma omp parallel</text>
+<path d="M 157 92 C 178 92, 180 52, 205 52" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="205.0" y1="52.0" x2="405.0" y2="52.0" stroke="#0F766E" stroke-width="2.0" marker-end="url(#arrow-teal)"/>
+<rect x="225.0" y="43.0" width="152.0" height="18.0" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="301.0" y="55.2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#102340" text-anchor="middle">T0 (master): private stack &amp; regs</text>
+<path d="M 410 52 C 430 52, 432 92, 452 92" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M 157 92 C 178 92, 180 78, 205 78" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="205.0" y1="78.0" x2="405.0" y2="78.0" stroke="#0F766E" stroke-width="2.0" marker-end="url(#arrow-teal)"/>
+<rect x="225.0" y="69.0" width="152.0" height="18.0" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="301.0" y="81.2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#102340" text-anchor="middle">T1: private stack &amp; regs</text>
+<path d="M 410 78 C 430 78, 432 92, 452 92" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M 157 92 C 178 92, 180 106, 205 106" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="205.0" y1="106.0" x2="405.0" y2="106.0" stroke="#0F766E" stroke-width="2.0" marker-end="url(#arrow-teal)"/>
+<rect x="225.0" y="97.0" width="152.0" height="18.0" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="301.0" y="109.2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#102340" text-anchor="middle">T2: private stack &amp; regs</text>
+<path d="M 410 106 C 430 106, 432 92, 452 92" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+<path d="M 157 92 C 178 92, 180 132, 205 132" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+<line x1="205.0" y1="132.0" x2="405.0" y2="132.0" stroke="#0F766E" stroke-width="2.0" marker-end="url(#arrow-teal)"/>
+<rect x="225.0" y="123.0" width="152.0" height="18.0" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.9"/>
+<text x="301.0" y="135.2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#102340" text-anchor="middle">T(p-1): private stack &amp; regs</text>
+<path d="M 410 132 C 430 132, 432 92, 452 92" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+<text x="192.0" y="121.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">...</text>
+<line x1="412.0" y1="42.0" x2="412.0" y2="144.0" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="412.0" y="158.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="middle">Implicit barrier</text>
+<circle cx="460" cy="92" r="9" fill="#1B365D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="460.0" y="74.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">JOIN</text>
+<line x1="470.0" y1="92.0" x2="540.0" y2="92.0" stroke="#1B365D" stroke-width="2.6" marker-end="url(#arrow-navy)"/>
+<text x="505.0" y="108.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="middle">Serial</text>
+<rect x="558.0" y="38.0" width="178.0" height="136.0" rx="5" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.1"/>
+<rect x="558.0" y="38.0" width="178.0" height="22.0" rx="5" fill="#1B365D" stroke="#1B365D" stroke-width="1.0"/>
+<text x="647.0" y="53.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">Shared Address Space</text>
+<rect x="568.0" y="68.0" width="158.0" height="30.0" rx="3" fill="#EBF0F7" stroke="#1B365D" stroke-width="0.8"/>
+<text x="647.0" y="81.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">Heap &amp; Globals (shared)</text>
+<text x="647.0" y="92.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">A[], B[], C[] — same pointers</text>
+<rect x="568.0" y="106.0" width="158.0" height="28.0" rx="3" fill="#E6F4F1" stroke="#0F766E" stroke-width="0.8"/>
+<text x="647.0" y="118.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">Per-Thread Stacks (private)</text>
+<text x="647.0" y="129.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">loop vars, locals, partials</text>
+<text x="647.0" y="154.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="middle">Use default(none) to declare</text>
+<text x="647.0" y="165.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#B45309" text-anchor="middle">sharing explicitly.</text>
+<rect x="12.0" y="200.0" width="736.0" height="208.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="220.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">B. Write-Coordination Patterns Ranked by Contention &amp; Synchronization Cost</text>
+<line x1="52.0" y1="236.0" x2="708.0" y2="236.0" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+<text x="52.0" y="232.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="start">High contention / serialized</text>
+<text x="702.0" y="232.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#15803D" text-anchor="end">Zero runtime synchronization</text>
+<rect x="24.0" y="246.0" width="170.0" height="150.0" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.2"/>
+<rect x="24.0" y="246.0" width="170.0" height="24.0" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="109.0" y="261.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8.5" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">1. #pragma omp critical</text>
+<rect x="36.0" y="296.0" width="15.0" height="22.0" rx="2" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.9"/>
+<text x="43.5" y="310.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#B91C1C" text-anchor="middle">T0</text>
+<rect x="56.0" y="296.0" width="15.0" height="22.0" rx="2" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.9"/>
+<text x="63.5" y="310.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#B91C1C" text-anchor="middle">T1</text>
+<rect x="76.0" y="296.0" width="15.0" height="22.0" rx="2" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.9"/>
+<text x="83.5" y="310.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#B91C1C" text-anchor="middle">T2</text>
+<rect x="96.0" y="296.0" width="15.0" height="22.0" rx="2" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.9"/>
+<text x="103.5" y="310.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#B91C1C" text-anchor="middle">T3</text>
+<line x1="116.0" y1="307.0" x2="138.0" y2="307.0" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+<rect x="142.0" y="288.0" width="40.0" height="38.0" rx="3" fill="#B91C1C" stroke="#B91C1C" stroke-width="1.0"/>
+<text x="162.0" y="305.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">LOCK</text>
+<text x="162.0" y="317.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="6.8" font-weight="normal" font-style="normal" fill="#FFFFFF" text-anchor="middle">1 at a time</text>
+<text x="109.0" y="352.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">Mutex queue (1 thread active)</text>
+<text x="109.0" y="369.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Serializes hot loops;</text>
+<text x="109.0" y="382.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">100% CPU spinning -&gt; 0% work</text>
+<rect x="204.0" y="246.0" width="170.0" height="150.0" rx="5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.2"/>
+<rect x="204.0" y="246.0" width="170.0" height="24.0" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="0.8"/>
+<text x="289.0" y="261.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8.5" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="middle">2. #pragma omp atomic</text>
+<text x="226.0" y="290.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="middle">T0</text>
+<line x1="238.0" y1="287.0" x2="302.0" y2="307.0" stroke="#B45309" stroke-width="1.2" marker-end="url(#arrow-amber)"/>
+<text x="226.0" y="304.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="middle">T1</text>
+<line x1="238.0" y1="301.0" x2="302.0" y2="307.0" stroke="#B45309" stroke-width="1.2" marker-end="url(#arrow-amber)"/>
+<text x="226.0" y="318.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="middle">T2</text>
+<line x1="238.0" y1="315.0" x2="302.0" y2="307.0" stroke="#B45309" stroke-width="1.2" marker-end="url(#arrow-amber)"/>
+<text x="226.0" y="332.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="middle">T3</text>
+<line x1="238.0" y1="329.0" x2="302.0" y2="307.0" stroke="#B45309" stroke-width="1.2" marker-end="url(#arrow-amber)"/>
+<rect x="306.0" y="291.0" width="56.0" height="32.0" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="334.0" y="305.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8.5" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="middle">sum</text>
+<text x="334.0" y="316.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">64B fight</text>
+<text x="289.0" y="352.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">Hardware RMW (LOCK XADD)</text>
+<text x="289.0" y="369.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">No lock queue, but shared</text>
+<text x="289.0" y="382.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">cache line still ping-pongs</text>
+<rect x="384.0" y="246.0" width="170.0" height="150.0" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+<rect x="384.0" y="246.0" width="170.0" height="24.0" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.8"/>
+<text x="469.0" y="261.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8.5" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">3. reduction(+:x)</text>
+<rect x="396.0" y="283.0" width="38.0" height="11.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.8"/>
+<text x="415.0" y="291.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" font-style="normal" fill="#2563EB" text-anchor="middle">p0</text>
+<line x1="436.0" y1="288.5" x2="486.0" y2="307.0" stroke="#2563EB" stroke-width="1.1" marker-end="url(#arrow-blue)"/>
+<rect x="396.0" y="297.0" width="38.0" height="11.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.8"/>
+<text x="415.0" y="305.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" font-style="normal" fill="#2563EB" text-anchor="middle">p1</text>
+<line x1="436.0" y1="302.5" x2="486.0" y2="307.0" stroke="#2563EB" stroke-width="1.1" marker-end="url(#arrow-blue)"/>
+<rect x="396.0" y="311.0" width="38.0" height="11.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.8"/>
+<text x="415.0" y="319.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" font-style="normal" fill="#2563EB" text-anchor="middle">p2</text>
+<line x1="436.0" y1="316.5" x2="486.0" y2="307.0" stroke="#2563EB" stroke-width="1.1" marker-end="url(#arrow-blue)"/>
+<rect x="396.0" y="325.0" width="38.0" height="11.0" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.8"/>
+<text x="415.0" y="333.5" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.2" font-weight="normal" font-style="normal" fill="#2563EB" text-anchor="middle">p3</text>
+<line x1="436.0" y1="330.5" x2="486.0" y2="307.0" stroke="#2563EB" stroke-width="1.1" marker-end="url(#arrow-blue)"/>
+<rect x="490.0" y="292.0" width="52.0" height="30.0" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="1.0"/>
+<text x="516.0" y="305.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">Merge</text>
+<text x="516.0" y="316.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.2" font-weight="normal" font-style="normal" fill="#FFFFFF" text-anchor="middle">once</text>
+<text x="469.0" y="352.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">Private copies + merge</text>
+<text x="469.0" y="369.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Zero loop contention; fp</text>
+<text x="469.0" y="382.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">reordering licensed by clause</text>
+<rect x="564.0" y="246.0" width="170.0" height="150.0" rx="5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.2"/>
+<rect x="564.0" y="246.0" width="170.0" height="24.0" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="0.8"/>
+<text x="649.0" y="261.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#15803D" text-anchor="middle">4. Output Ownership</text>
+<rect x="608.0" y="282.0" width="39.0" height="22.0" rx="2" fill="#DCFCE7" stroke="#15803D" stroke-width="1.0"/>
+<text x="627.5" y="296.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" font-style="normal" fill="#102340" text-anchor="middle">C[0,0]: T0</text>
+<rect x="650.0" y="282.0" width="39.0" height="22.0" rx="2" fill="#D1FAE5" stroke="#15803D" stroke-width="1.0"/>
+<text x="669.5" y="296.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" font-style="normal" fill="#102340" text-anchor="middle">C[0,1]: T1</text>
+<rect x="608.0" y="307.0" width="39.0" height="22.0" rx="2" fill="#BBF7D0" stroke="#15803D" stroke-width="1.0"/>
+<text x="627.5" y="321.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" font-style="normal" fill="#102340" text-anchor="middle">C[1,0]: T2</text>
+<rect x="650.0" y="307.0" width="39.0" height="22.0" rx="2" fill="#A7F3D0" stroke="#15803D" stroke-width="1.0"/>
+<text x="669.5" y="321.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" font-style="normal" fill="#102340" text-anchor="middle">C[1,1]: T3</text>
+<text x="649.0" y="352.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">Disjoint tile partitions</text>
+<text x="649.0" y="369.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Zero sync cost; bit-identical</text>
+<text x="649.0" y="382.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">to serial (fixed k-order)</text>
+</svg>

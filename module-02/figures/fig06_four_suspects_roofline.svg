@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 445" width="760" height="445">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748B" stroke-width="1" stroke-opacity="0.28"/>
+    </pattern>
+    
+  </defs>
+  <rect x="0" y="0" width="760" height="445" fill="#FFFFFF"/>
+<rect x="12.0" y="10.0" width="736.0" height="222.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="29.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">A. Multi-Core Roofline on Xeon Platinum 8558: Why Bandwidth-Bound Kernels Stop Scaling</text>
+<rect x="72.0" y="42.0" width="654.0" height="152.0" rx="0" fill="#FFFFFF" stroke="#334155" stroke-width="1.0"/>
+<line x1="72.0" y1="42.0" x2="72.0" y2="194.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="72.0" y="207.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">0.1</text>
+<line x1="235.5" y1="42.0" x2="235.5" y2="194.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="235.5" y="207.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">1</text>
+<line x1="399.0" y1="42.0" x2="399.0" y2="194.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="399.0" y="207.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">10</text>
+<line x1="562.5" y1="42.0" x2="562.5" y2="194.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="562.5" y="207.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">100</text>
+<line x1="726.0" y1="42.0" x2="726.0" y2="194.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="726.0" y="207.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">1000</text>
+<line x1="72.0" y1="194.0" x2="726.0" y2="194.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="66.0" y="197.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">1</text>
+<line x1="72.0" y1="161.3" x2="726.0" y2="161.3" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="66.0" y="164.3" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">10</text>
+<line x1="72.0" y1="128.6" x2="726.0" y2="128.6" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="66.0" y="131.6" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">100</text>
+<line x1="72.0" y1="95.9" x2="726.0" y2="95.9" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="66.0" y="98.9" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">1k</text>
+<line x1="72.0" y1="63.2" x2="726.0" y2="63.2" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="66.0" y="66.2" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">10k</text>
+<polyline points="72.0,165.9 616.3,57.0 726.0,57.0" fill="none" stroke="#1B365D" stroke-width="1.8"/>
+<circle cx="616.3" cy="57.0" r="2.6" fill="#1B365D"/>
+<text x="721.0" y="53.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="end">p=128 (15.5 TFLOP/s, ridge ~213)</text>
+<polyline points="72.0,165.9 567.1,66.9 726.0,66.9" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+<circle cx="567.1" cy="66.9" r="2.6" fill="#0F766E"/>
+<text x="721.0" y="75.4" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="end">p=64 (7.74 TFLOP/s, ridge ~107)</text>
+<polyline points="72.0,165.9 468.6,86.6 726.0,86.6" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+<circle cx="468.6" cy="86.6" r="2.6" fill="#2563EB"/>
+<text x="721.0" y="83.1" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="end">p=16 (1.94 TFLOP/s, ridge ~27)</text>
+<polyline points="72.0,165.9 271.8,125.9 726.0,125.9" fill="none" stroke="#334155" stroke-width="1.8"/>
+<circle cx="271.8" cy="125.9" r="2.6" fill="#334155"/>
+<text x="721.0" y="122.4" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" font-style="normal" fill="#334155" text-anchor="end">p=1 (121 GFLOP/s)</text>
+<rect x="245.4" y="134.1" width="178.0" height="13.0" rx="2" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="248.4" y="143.1" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="start">Shared socket DRAM roof: 72.6 GB/s</text>
+<line x1="137.1" y1="48.0" x2="137.1" y2="194.0" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="143.1" y="60.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="start">SAXPY / memcpy (AI ~ 0.1-0.25)</text>
+<text x="143.1" y="71.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.3" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Pinned to 72.6 GB/s for all p &gt;= 8</text>
+<line x1="600.2" y1="48.0" x2="600.2" y2="194.0" stroke="#15803D" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="594.2" y="150.1" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#15803D" text-anchor="end">Blocked DGEMM (n=2048, AI ~ 170+)</text>
+<text x="594.2" y="161.3" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.3" font-weight="normal" font-style="normal" fill="#334155" text-anchor="end">Compute-bound: scales cleanly with p</text>
+<text x="399.0" y="222.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">Arithmetic Intensity (FLOPs / Byte, log scale)</text>
+<text x="26" y="118.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" fill="#1B365D" text-anchor="middle" transform="rotate(-90 26 118.0)">GFLOP/s (log)</text>
+<rect x="12.0" y="242.0" width="736.0" height="194.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="262.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">B. Diagnostic Triage: The Four Scaling Suspects (Convict with Evidence Before Fixing)</text>
+<rect x="24.0" y="274.0" width="171.0" height="150.0" rx="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+<rect x="24.0" y="274.0" width="171.0" height="24.0" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.8"/>
+<text x="109.5" y="289.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">Suspect 1: Granularity</text>
+<text x="32.0" y="316.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Cause:</text>
+<text x="32.0" y="328.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Too few parallel chunks (chunks &lt;= p).</text>
+<text x="32.0" y="348.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">How to convict:</text>
+<text x="32.0" y="360.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Evidence: count loop iterations vs p;</text>
+<text x="32.0" y="372.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">plateau at p = #chunks (e.g. 22).</text>
+<rect x="30.0" y="388.0" width="159.0" height="28.0" rx="3" fill="#DBEAFE" stroke="none" stroke-width="0"/>
+<text x="35.0" y="399.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="start">Remedy:</text>
+<text x="35.0" y="411.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#102340" text-anchor="start">Fix: collapse(2) or parallelize outer.</text>
+<rect x="204.0" y="274.0" width="171.0" height="150.0" rx="5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.2"/>
+<rect x="204.0" y="274.0" width="171.0" height="24.0" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="289.5" y="289.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="middle">Suspect 2: Synchronization</text>
+<text x="212.0" y="316.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Cause:</text>
+<text x="212.0" y="328.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Locks, atomics, or false sharing.</text>
+<text x="212.0" y="348.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">How to convict:</text>
+<text x="212.0" y="360.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Evidence: gdb stacks in GOMP_critical;</text>
+<text x="212.0" y="372.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">OMP_WAIT_POLICY=passive drops user.</text>
+<rect x="210.0" y="388.0" width="159.0" height="28.0" rx="3" fill="#FEE2E2" stroke="none" stroke-width="0"/>
+<text x="215.0" y="399.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="start">Remedy:</text>
+<text x="215.0" y="411.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#102340" text-anchor="start">Fix: ownership, reduction, pad 64 B.</text>
+<rect x="384.0" y="274.0" width="171.0" height="150.0" rx="5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.2"/>
+<rect x="384.0" y="274.0" width="171.0" height="24.0" rx="4" fill="#EDE9FE" stroke="#6D28D9" stroke-width="0.8"/>
+<text x="469.5" y="289.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#6D28D9" text-anchor="middle">Suspect 3: Shared Pipe (BW)</text>
+<text x="392.0" y="316.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Cause:</text>
+<text x="392.0" y="328.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Aggregate demand saturates 72.6 GB/s.</text>
+<text x="392.0" y="348.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">How to convict:</text>
+<text x="392.0" y="360.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Evidence: bytes/s hits STREAM Triad;</text>
+<text x="392.0" y="372.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">scales in L2/L3, flat on DRAM arrays.</text>
+<rect x="390.0" y="388.0" width="159.0" height="28.0" rx="3" fill="#EDE9FE" stroke="none" stroke-width="0"/>
+<text x="395.0" y="399.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#6D28D9" text-anchor="start">Remedy:</text>
+<text x="395.0" y="411.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#102340" text-anchor="start">Fix: cache blocking / kernel fusion.</text>
+<rect x="564.0" y="274.0" width="171.0" height="150.0" rx="5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.2"/>
+<rect x="564.0" y="274.0" width="171.0" height="24.0" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="0.8"/>
+<text x="649.5" y="289.5" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="middle">Suspect 4: Load Imbalance</text>
+<text x="572.0" y="316.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Cause:</text>
+<text x="572.0" y="328.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Unequal iteration cost -&gt; straggler.</text>
+<text x="572.0" y="348.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">How to convict:</text>
+<text x="572.0" y="360.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Evidence: 1 thread in kernel, rest in</text>
+<text x="572.0" y="372.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">barrier; callgrind per-thread instrs.</text>
+<rect x="570.0" y="388.0" width="159.0" height="28.0" rx="3" fill="#FEF3C7" stroke="none" stroke-width="0"/>
+<text x="575.0" y="399.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="start">Remedy:</text>
+<text x="575.0" y="411.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#102340" text-anchor="start">Fix: schedule(dynamic, c) / guided.</text>
+</svg>

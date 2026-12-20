@@ -27,3 +27,10 @@ module-02/labs/lab4_tokenizer_pipeline/tokenize
 module-02/labs/lab4_tokenizer_pipeline/tokenize_vg
 module-02/diagnose/pairsim_stuck/pairsim
 module-02/diagnose/pairsim_stuck/pairsim_vg
+module-03/labs/lab1_vecadd/vecadd
+module-03/labs/lab2_matmul/matmul
+module-03/labs/lab3_softmax_layernorm/softmax_ln
+module-03/labs/lab4_fused_cuda/fused_ops
+module-03/diagnose/transpose_slow/transpose
+*.nsys-rep
+*.sqlite

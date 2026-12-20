@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 385" width="760" height="385">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#B91C1C" stroke-width="1.2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatch-slate" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#64748B" stroke-width="1" stroke-opacity="0.28"/>
+    </pattern>
+    
+  </defs>
+  <rect x="0" y="0" width="760" height="385" fill="#FFFFFF"/>
+<rect x="12.0" y="10.0" width="434.0" height="365.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="24.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">A. GotoBLAS Architecture: Multi-Level Blocking + Packing</text>
+<text x="24.0" y="44.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="start">Why OpenBLAS reaches ~88% of AVX-512 peak per core (Goto &amp; van de Geijn)</text>
+<text x="72.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.9" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">A (m x k) — mc x kc</text>
+<rect x="34.0" y="68.0" width="76.0" height="74.0" rx="2" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.1"/>
+<rect x="56.0" y="84.0" width="28.0" height="34.0" rx="1" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+<text x="70.0" y="104.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">A_i</text>
+<text x="190.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.9" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">B (k x n) — kc x nc</text>
+<rect x="148.0" y="68.0" width="84.0" height="74.0" rx="2" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.1"/>
+<rect x="158.0" y="86.0" width="64.0" height="24.0" rx="1" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.2"/>
+<text x="190.0" y="101.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.6" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">B_p (kc x nc)</text>
+<text x="322.0" y="62.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.9" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="middle">C (m x n) — mr x nr</text>
+<rect x="280.0" y="68.0" width="84.0" height="74.0" rx="2" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.1"/>
+<rect x="296.0" y="84.0" width="52.0" height="34.0" rx="1" fill="#FEF3C7" stroke="#B45309" stroke-width="1.1"/>
+<rect x="310.0" y="92.0" width="18.0" height="14.0" rx="1" fill="#B45309" stroke="#102340" stroke-width="1.0"/>
+<text x="322.0" y="155.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="middle">mr x nr held in zmm</text>
+<line x1="70.0" y1="142.0" x2="106.0" y2="190.0" stroke="#2563EB" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<line x1="190.0" y1="142.0" x2="260.0" y2="190.0" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
+<rect x="30.0" y="194.0" width="168.0" height="42.0" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2"/>
+<text x="114.0" y="210.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="middle">Packed A_tilde (L2 resident)</text>
+<text x="114.0" y="224.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Contiguous mr-row strips, stride-1</text>
+<rect x="212.0" y="194.0" width="218.0" height="42.0" rx="4" fill="#E6F4F1" stroke="#0F766E" stroke-width="1.2"/>
+<text x="321.0" y="210.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="middle">Packed B_tilde (L3 -&gt; L1 stream)</text>
+<text x="321.0" y="224.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.4" font-weight="normal" font-style="normal" fill="#334155" text-anchor="middle">Contiguous nr-col panels, zero TLB miss</text>
+<line x1="114.0" y1="236.0" x2="168.0" y2="266.0" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+<line x1="321.0" y1="236.0" x2="268.0" y2="266.0" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+<rect x="36.0" y="270.0" width="386.0" height="92.0" rx="6" fill="#1B365D" stroke="#102340" stroke-width="1.2"/>
+<text x="229.0" y="289.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="bold" font-style="normal" fill="#FFFFFF" text-anchor="middle">Register-Blocked Microkernel (mr x nr, e.g. 8 x 24 fp64)</text>
+<text x="229.0" y="305.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="normal" font-style="normal" fill="#E6F4F1" text-anchor="middle">24 zmm accumulator registers hold C_micro across ENTIRE kc loop</text>
+<text x="229.0" y="320.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#FFFFFF" text-anchor="middle">1 broadcast from A_tilde + 3 vector loads from B_tilde -&gt; 24 FMAs/step</text>
+<text x="229.0" y="336.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#FDE68A" text-anchor="middle">Both AVX-512 FMA ports 100% saturated; C touched in DRAM only once!</text>
+<text x="229.0" y="352.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.3" font-weight="normal" font-style="normal" fill="#CBD5E1" text-anchor="middle">(Hand-tuned assembly per CPU microarchitecture, dispatched at runtime)</text>
+<rect x="458.0" y="10.0" width="290.0" height="365.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="470.0" y="30.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">B. Measured Gap on Course Machine</text>
+<text x="470.0" y="44.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="start">Xeon 8558, n = 2048 fp64 (Lab 3 calibration)</text>
+<text x="470.0" y="68.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Single-Core Throughput (T = 1)</text>
+<text x="472.0" y="88.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#334155" text-anchor="start">AVX-512 HW Peak</text>
+<text x="732.0" y="88.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#334155" text-anchor="end">121 GFLOP/s (100%)</text>
+<rect x="472.0" y="92.0" width="260.0" height="12.0" rx="2" fill="#E2E8F0" stroke="none" stroke-width="0"/>
+<rect x="472.0" y="92.0" width="251.7" height="12.0" rx="2" fill="#334155" stroke="none" stroke-width="0"/>
+<text x="472.0" y="122.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#334155" text-anchor="start">OpenBLAS dgemm</text>
+<text x="732.0" y="122.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="end">107 GFLOP/s (88%)</text>
+<rect x="472.0" y="126.0" width="260.0" height="12.0" rx="2" fill="#E2E8F0" stroke="none" stroke-width="0"/>
+<rect x="472.0" y="126.0" width="222.6" height="12.0" rx="2" fill="#0F766E" stroke="none" stroke-width="0"/>
+<text x="472.0" y="156.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#334155" text-anchor="start">Lab 1 Tiled C (vec)</text>
+<text x="732.0" y="156.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#2563EB" text-anchor="end">~12 GFLOP/s (10%)</text>
+<rect x="472.0" y="160.0" width="260.0" height="12.0" rx="2" fill="#E2E8F0" stroke="none" stroke-width="0"/>
+<rect x="472.0" y="160.0" width="25.0" height="12.0" rx="2" fill="#2563EB" stroke="none" stroke-width="0"/>
+<text x="472.0" y="190.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8" font-weight="bold" font-style="normal" fill="#334155" text-anchor="start">Scalar C (-fno-vec)</text>
+<text x="732.0" y="190.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" font-style="normal" fill="#B91C1C" text-anchor="end">~1.5-10 GFLOP/s</text>
+<rect x="472.0" y="194.0" width="260.0" height="12.0" rx="2" fill="#E2E8F0" stroke="none" stroke-width="0"/>
+<rect x="472.0" y="194.0" width="3.1" height="12.0" rx="2" fill="#B91C1C" stroke="none" stroke-width="0"/>
+<rect x="470.0" y="224.0" width="264.0" height="72.0" rx="5" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.0"/>
+<text x="480.0" y="240.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.6" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Your Kernel / OpenBLAS Ratio (Matched T)</text>
+<text x="480.0" y="258.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8.2" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">T = 1:   ~0.11x  (12 vs 107 GFLOP/s)</text>
+<text x="480.0" y="274.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="8.2" font-weight="bold" font-style="normal" fill="#0F766E" text-anchor="start">T = 16:  ~0.23x  (Lab 3 gate &gt;= 0.10x)</text>
+<text x="480.0" y="289.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.3" font-weight="normal" font-style="normal" fill="#64748B" text-anchor="start">Why gap narrows: OpenBLAS eff. drops at n=2048</text>
+<rect x="470.0" y="306.0" width="264.0" height="58.0" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.0"/>
+<text x="480.0" y="321.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="8.4" font-weight="bold" font-style="normal" fill="#B45309" text-anchor="start">Pthread OpenBLAS Pitfall:</text>
+<text x="480.0" y="335.0" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" font-style="normal" fill="#334155" text-anchor="start">Ignores OMP_NUM_THREADS! Defaults to 64.</text>
+<text x="480.0" y="349.0" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="7.8" font-weight="bold" font-style="normal" fill="#1B365D" text-anchor="start">Set OPENBLAS_NUM_THREADS explicitly.</text>
+</svg>
